@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوگا | Soga — یوگا از صفر</title>
+<meta name="description" content="با سوگا می‌تونی یوگا یاد بگیری؛ رودمپ مرحله‌ای از حرکت‌های پایه تا عادت روزانه، با ثبت پیشرفت هر روز.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF6EF; --paper:#FFFDF8; --ink:#33302A; --muted:#8A8378;
+  --sage:#7A9B76; --sage-deep:#4A6741; --sage-soft:#E4EDDF; --sage-mist:#F0F4EC;
+  --terra:#C97B5A; --terra-soft:#F7E8DF; --gold:#D9A441;
+  --line:#EAE2D4; --radius:20px;
+  --shadow:0 6px 24px rgba(90,80,55,.08), 0 1px 3px rgba(90,80,55,.06);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--cream); color:var(--ink);
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif; line-height:1.8; font-size:16px}
+img{max-width:100%; display:block}
+a{color:var(--sage-deep); text-decoration:none}
+button{font-family:inherit; cursor:pointer}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px 110px}
+
+/* ---------- header ---------- */
+header{padding:26px 0 6px; text-align:center}
+.logo{display:inline-flex; align-items:center; gap:10px}
+.logo svg{width:44px; height:44px}
+.logo .name{font-size:34px; font-weight:800; color:var(--sage-deep); line-height:1.1}
+.logo .latin{font-size:13px; letter-spacing:4px; color:var(--terra); font-weight:700}
+.tagline{color:var(--muted); margin:2px 0 0; font-size:15px}
+.sync{font-size:12px; color:var(--muted); margin-top:8px; display:flex; align-items:center; justify-content:center; gap:6px}
+.sync .dot{width:8px; height:8px; border-radius:50%; background:#C9C2B2}
+.sync.on .dot{background:var(--sage)}
+.sync.off .dot{background:var(--gold)}
+
+/* ---------- login ---------- */
+#login{position:fixed; inset:0; background:linear-gradient(180deg,#F3EEE1,var(--cream) 55%);
+  z-index:50; display:flex; align-items:center; justify-content:center; padding:20px}
+.login-card{background:var(--paper); border:1px solid var(--line); border-radius:28px;
+  box-shadow:var(--shadow); padding:34px 26px; width:100%; max-width:400px; text-align:center;
+  animation:rise .5s ease both}
+.login-card h1{margin:10px 0 2px; font-size:30px; color:var(--sage-deep)}
+.login-card p{color:var(--muted); margin:0 0 20px; font-size:14px}
+.field{text-align:right; margin-bottom:14px}
+.field label{display:block; font-size:13px; font-weight:700; color:var(--sage-deep); margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%; padding:12px 14px; border:1.5px solid var(--line);
+  border-radius:14px; background:#fff; font-family:inherit; font-size:16px; color:var(--ink); outline:none;
+  transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sage)}
+.field input.pin{letter-spacing:8px; text-align:center; font-size:20px; direction:ltr}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none;
+  background:var(--sage-deep); color:#fff; font-weight:700; font-size:16px;
+  padding:13px 26px; border-radius:16px; transition:transform .15s, background .2s; width:100%}
+.btn:active{transform:scale(.98)}
+.btn.terra{background:var(--terra)}
+.btn.ghost{background:transparent; color:var(--sage-deep); border:1.5px solid var(--sage); width:auto; padding:9px 18px; font-size:14px}
+.login-err{color:#B5502F; font-size:13px; min-height:22px; margin-top:10px}
+.login-note{font-size:12px; color:var(--muted); margin-top:6px}
+
+/* ---------- tabs ---------- */
+nav.tabs{position:fixed; bottom:0; right:0; left:0; z-index:40;
+  background:rgba(255,253,248,.94); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs .inner{max-width:760px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:4px}
+nav.tabs button{background:none; border:none; border-radius:14px; padding:7px 2px 5px;
+  color:var(--muted); font-size:12.5px; font-weight:500; display:flex; flex-direction:column; align-items:center; gap:2px;
+  transition:background .2s,color .2s}
+nav.tabs button svg{width:23px; height:23px}
+nav.tabs button.active{color:var(--sage-deep); background:var(--sage-soft); font-weight:800}
+section.page{display:none; animation:fade .35s ease both}
+section.page.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+@keyframes rise{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+
+/* ---------- cards & common ---------- */
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:20px; margin:16px 0}
+h2.sec{font-size:20px; color:var(--sage-deep); margin:26px 4px 4px; display:flex; align-items:center; gap:9px}
+h2.sec .n{display:inline-flex; width:30px; height:30px; border-radius:50%; background:var(--sage-soft);
+  color:var(--sage-deep); align-items:center; justify-content:center; font-size:15px; font-weight:800; flex:none}
+.sec-sub{color:var(--muted); font-size:14px; margin:0 43px 6px}
+.bar{height:10px; background:var(--sage-mist); border-radius:99px; overflow:hidden}
+.bar>i{display:block; height:100%; border-radius:99px;
+  background:linear-gradient(90deg,var(--sage),var(--sage-deep)); transition:width .7s cubic-bezier(.22,1,.36,1)}
+.chip{display:inline-flex; align-items:center; gap:6px; background:var(--terra-soft); color:#9A5636;
+  border-radius:99px; padding:4px 13px; font-size:13px; font-weight:700}
+.chip.sage{background:var(--sage-soft); color:var(--sage-deep)}
+
+/* home */
+.hello{font-size:22px; font-weight:800; color:var(--sage-deep); margin:18px 4px 0}
+.hello-sub{color:var(--muted); margin:0 4px; font-size:14px}
+.next-card{overflow:hidden; padding:0}
+.next-card .thumb{position:relative}
+.next-card .thumb img{width:100%; aspect-ratio:16/8.2; object-fit:cover}
+.next-card .thumb .play{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,transparent 40%,rgba(40,50,35,.45))}
+.next-card .thumb .play span{width:62px; height:62px; border-radius:50%; background:rgba(255,253,248,.92);
+  display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.25); transition:transform .2s}
+.next-card .thumb:active .play span{transform:scale(.92)}
+.next-body{padding:18px 20px 20px}
+.next-body .kicker{font-size:12.5px; font-weight:800; color:var(--terra); letter-spacing:.5px}
+.next-body h3{margin:2px 0 2px; font-size:21px}
+.next-body .en{color:var(--muted); font-size:13.5px; direction:ltr; text-align:right}
+.next-body p{margin:8px 0 14px; color:#5C574C; font-size:14.5px}
+.stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0}
+.stat{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:14px 8px; text-align:center; box-shadow:var(--shadow)}
+.stat b{display:block; font-size:24px; color:var(--sage-deep); line-height:1.3}
+.stat span{font-size:12.5px; color:var(--muted)}
+.safety{background:var(--terra-soft); border:1px solid #EFD9C9; border-radius:var(--radius); padding:16px 20px; margin:16px 0; font-size:14px; color:#7A4A30}
+.safety b{color:#9A5636}
+
+/* roadmap items */
+.phase-head{display:flex; align-items:center; gap:12px; margin:14px 4px 2px}
+.phase-head .pct{margin-inline-start:auto; font-weight:800; color:var(--sage-deep)}
+.phase-bar{margin:8px 4px 14px}
+.item{display:flex; gap:14px; background:var(--paper); border:1px solid var(--line);
+  border-radius:var(--radius); box-shadow:var(--shadow); padding:14px; margin:12px 0;
+  transition:border-color .25s}
+.item.done{border-color:#CBDCC4; background:linear-gradient(180deg,#FCFEF9,var(--paper))}
+.item .thumb{flex:none; width:118px}
+.item .thumb img{width:118px; height:76px; object-fit:cover; border-radius:13px}
+.item .thumb .dur{font-size:11.5px; color:var(--muted); text-align:center; margin-top:4px}
+.item .body{flex:1; min-width:0}
+.item h3{margin:0; font-size:16.5px; line-height:1.5}
+.item .en{color:var(--muted); font-size:12.5px; direction:ltr; text-align:right; line-height:1.5}
+.item .tip{font-size:13.5px; color:#5C574C; margin:5px 0 10px}
+.item .meta{font-size:12px; color:var(--muted); margin-top:8px; display:flex; gap:12px; flex-wrap:wrap}
+.seg{display:flex; background:var(--sage-mist); border-radius:12px; padding:3px; gap:3px}
+.seg button{flex:1; border:none; background:transparent; border-radius:9px; padding:7px 2px;
+  font-size:12.5px; color:var(--muted); font-weight:500; transition:all .2s; white-space:nowrap}
+.seg button.on{background:#fff; color:var(--sage-deep); font-weight:800; box-shadow:0 2px 8px rgba(90,80,55,.12)}
+.seg button.on.s2{background:var(--sage); color:#fff}
+.count-ctl{display:inline-flex; align-items:center; gap:8px}
+.count-ctl button{width:26px; height:26px; border-radius:50%; border:1.5px solid var(--sage);
+  background:#fff; color:var(--sage-deep); font-size:16px; line-height:1; display:flex; align-items:center; justify-content:center}
+.watch{display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:700; color:var(--terra)}
+.watch svg{width:16px; height:16px}
+
+/* log */
+.mood-row{display:flex; gap:8px}
+.mood-row button{flex:1; padding:10px 0; border-radius:14px; border:1.5px solid var(--line);
+  background:#fff; font-size:13px; color:var(--muted); font-weight:500; transition:all .2s}
+.mood-row button.on{border-color:var(--sage); background:var(--sage-soft); color:var(--sage-deep); font-weight:800}
+.mood-row button .face{display:block; margin:0 auto 2px}
+.hist-item{display:flex; gap:12px; padding:13px 2px; border-bottom:1px solid var(--line)}
+.hist-item:last-child{border-bottom:none}
+.hist-item .d{flex:none; width:74px; text-align:center; background:var(--sage-mist); border-radius:14px; padding:7px 2px}
+.hist-item .d b{display:block; color:var(--sage-deep); font-size:15px; line-height:1.4}
+.hist-item .d span{font-size:11.5px; color:var(--muted)}
+.hist-item .what{font-weight:700; font-size:14.5px}
+.hist-item .sub{font-size:12.5px; color:var(--muted)}
+.empty{text-align:center; color:var(--muted); padding:26px 10px; font-size:14px}
+
+/* progress */
+.heat{display:grid; grid-template-rows:repeat(7,1fr); grid-auto-flow:column; gap:3px; direction:ltr; margin:10px 0 4px}
+.heat i{aspect-ratio:1; border-radius:3.5px; background:#EDE6D6}
+.heat i.l1{background:#C4D8BC}.heat i.l2{background:#93B98B}.heat i.l3{background:#5F8A57}.heat i.l4{background:#3E5F38}
+.heat-legend{display:flex; align-items:center; gap:5px; font-size:11.5px; color:var(--muted); justify-content:flex-end}
+.heat-legend i{width:11px; height:11px; border-radius:3px; display:inline-block}
+.badges{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:10px; margin-top:12px}
+.badge{text-align:center; padding:16px 6px 12px; border-radius:18px; border:1px solid var(--line);
+  background:var(--paper); opacity:.45; filter:grayscale(.7); transition:all .3s}
+.badge.got{opacity:1; filter:none; border-color:#E7D9AE; background:linear-gradient(180deg,#FFF9E8,var(--paper))}
+.badge svg{width:36px; height:36px; margin:0 auto}
+.badge b{display:block; font-size:13px; margin-top:6px}
+.badge span{font-size:11px; color:var(--muted); line-height:1.6; display:block}
+
+footer{text-align:center; padding:34px 0 8px; color:var(--muted); font-size:13px}
+footer .ghost{margin-top:14px; font-size:12px; letter-spacing:1.5px; color:#B7AE9C; direction:ltr}
+.logout{margin-top:18px; text-align:center}
+@media (max-width:430px){
+  .item .thumb{width:96px}.item .thumb img{width:96px;height:64px}
+  .seg button{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-card">
+    <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M32 8c4.5 6.5 4.5 13 0 19.5C27.5 21 27.5 14.5 32 8Z" fill="#7A9B76"/>
+      <path d="M14 18c7.5 1.8 12 6.8 13.5 14.5C20 31.5 15.2 26.5 14 18Z" fill="#A8C4A2"/>
+      <path d="M50 18c-7.5 1.8-12 6.8-13.5 14.5C44 31.5 48.8 26.5 50 18Z" fill="#A8C4A2"/>
+      <path d="M8 36c9-1 17 2.5 24 9 7-6.5 15-10 24-9-2.5 9.5-12 16-24 16S10.5 45.5 8 36Z" fill="#C97B5A"/>
+    </svg>
+    <h1>سوگا</h1>
+    <p>با سوگا می‌تونی یوگا یاد بگیری؛ از اولین حرکت تا عادت روزانه.</p>
+    <div class="field"><label for="loginName">اسمت</label>
+      <input id="loginName" type="text" placeholder="مثلاً: سارا" autocomplete="name"></div>
+    <div class="field"><label for="loginPin">رمز چهاررقمی</label>
+      <input id="loginPin" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+    <button class="btn" id="loginBtn">شروع کن</button>
+    <div class="login-err" id="loginErr"></div>
+    <div class="login-note">بار اول با هر اسم، همون رمز برات ثبت می‌شه؛ دفعات بعد با همون رمز وارد شو تا پیشرفتت رو ببینی.</div>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 8c4.5 6.5 4.5 13 0 19.5C27.5 21 27.5 14.5 32 8Z" fill="#7A9B76"/>
+        <path d="M14 18c7.5 1.8 12 6.8 13.5 14.5C20 31.5 15.2 26.5 14 18Z" fill="#A8C4A2"/>
+        <path d="M50 18c-7.5 1.8-12 6.8-13.5 14.5C44 31.5 48.8 26.5 50 18Z" fill="#A8C4A2"/>
+        <path d="M8 36c9-1 17 2.5 24 9 7-6.5 15-10 24-9-2.5 9.5-12 16-24 16S10.5 45.5 8 36Z" fill="#C97B5A"/>
+      </svg>
+      <span><span class="name">سوگا</span><br><span class="latin">SOGA</span></span>
+    </div>
+    <p class="tagline">یوگا از صفر، قدم‌به‌قدم</p>
+    <div class="sync" id="syncLine"><span class="dot"></span><span id="syncText">در حال اتصال…</span></div>
+  </header>
+
+  <!-- خانه -->
+  <section class="page active" id="page-home">
+    <div class="hello" id="helloName">سلام</div>
+    <p class="hello-sub" id="helloDate"></p>
+    <div id="nextBox"></div>
+    <div class="stat-row">
+      <div class="stat"><b id="stStreak">۰</b><span>روز زنجیره</span></div>
+      <div class="stat"><b id="stMinutes">۰</b><span>دقیقه تمرین</span></div>
+      <div class="stat"><b id="stPct">۰٪</b><span>پیشرفت رودمپ</span></div>
+    </div>
+    <div class="card">
+      <b style="color:var(--sage-deep)">مسیرت تا اینجا</b>
+      <div class="bar" style="margin:12px 0 8px"><i id="homeBar" style="width:0%"></i></div>
+      <div id="homeSummary" style="font-size:14px;color:#5C574C"></div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+        <button class="btn ghost" data-go="roadmap">دیدن رودمپ</button>
+        <button class="btn ghost" data-go="log">ثبت تمرین امروز</button>
+      </div>
+    </div>
+    <div class="safety"><b>یه نکته‌ی مهم:</b> یوگا مسابقه نیست. هرجا درد تیز حس کردی وایسا و حرکت رو سبک‌تر کن یا ردش کن.
+      حرکت‌های وارونه مثل ایستادن روی سر مال بعداًست، وقتی پایه‌ت قوی شد و ترجیحاً کنار مربی. آروم و پیوسته، همینه رازش.</div>
+  </section>
+
+  <!-- رودمپ -->
+  <section class="page" id="page-roadmap">
+    <div id="roadmapBox"></div>
+  </section>
+
+  <!-- ثبت تمرین -->
+  <section class="page" id="page-log">
+    <h2 class="sec"><span class="n">✎</span> تمرین امروز</h2>
+    <p class="sec-sub">هر روز حتی ده دقیقه هم حسابه. ثبتش کن تا زنجیره‌ت ساخته بشه.</p>
+    <div class="card">
+      <div class="field"><label for="logDate">تاریخ</label><input id="logDate" type="date"></div>
+      <div class="field"><label for="logWhat">چی تمرین کردی؟</label>
+        <select id="logWhat"></select></div>
+      <div class="field" id="logWhatFreeWrap" hidden><label for="logWhatFree">توضیح تمرین</label>
+        <input id="logWhatFree" type="text" placeholder="مثلاً: کشش صبحگاهی و تنفس"></div>
+      <div class="field"><label for="logMinutes">چند دقیقه؟</label>
+        <input id="logMinutes" type="number" min="1" max="600" inputmode="numeric" placeholder="۲۰"></div>
+      <div class="field"><label>حال و انرژیت بعد تمرین چطور بود؟</label>
+        <div class="mood-row" id="moodRow"></div></div>
+      <div class="field"><label for="logNote">یادداشت (اختیاری)</label>
+        <textarea id="logNote" rows="2" placeholder="امروز چی حس کردی؟ کجا سخت بود؟"></textarea></div>
+      <button class="btn terra" id="logSave">ثبت تمرین</button>
+      <div class="login-err" id="logMsg" style="color:var(--sage-deep)"></div>
+    </div>
+    <h2 class="sec"><span class="n">≡</span> سابقه‌ی تمرین‌ها</h2>
+    <div class="card" id="historyBox"></div>
+  </section>
+
+  <!-- پیشرفت من -->
+  <section class="page" id="page-progress">
+    <h2 class="sec"><span class="n">٪</span> پیشرفت من</h2>
+    <p class="sec-sub">هر قدمی که برداشتی اینجاست.</p>
+    <div class="stat-row">
+      <div class="stat"><b id="pStreak">۰</b><span>زنجیره‌ی فعلی (روز)</span></div>
+      <div class="stat"><b id="pDays">۰</b><span>روز تمرین</span></div>
+      <div class="stat"><b id="pMinutes">۰</b><span>مجموع دقیقه</span></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b id="pPoses">۰</b><span>حرکت یادگرفته</span></div>
+      <div class="stat"><b id="pClasses">۰</b><span>کلاس انجام‌شده</span></div>
+      <div class="stat"><b id="pPct">۰٪</b><span>پیشرفت رودمپ</span></div>
+    </div>
+    <div class="card">
+      <b style="color:var(--sage-deep)">تقویم تمرین — ۱۲ هفته‌ی اخیر</b>
+      <div class="heat" id="heatBox"></div>
+      <div class="heat-legend">کم <i style="background:#EDE6D6"></i><i style="background:#C4D8BC"></i><i style="background:#93B98B"></i><i style="background:#5F8A57"></i><i style="background:#3E5F38"></i> زیاد</div>
+    </div>
+    <div class="card">
+      <b style="color:var(--sage-deep)">نشان‌ها</b>
+      <div class="badges" id="badgeBox"></div>
+    </div>
+    <div class="logout"><button class="btn ghost" id="logoutBtn">خروج از حساب</button></div>
+  </section>
+
+  <footer>
+    ویدیوها از کانال‌های Yoga With Adriene و Yoga with Kassandra در یوتیوب‌اند.
+    <div class="ghost">made by Ghost</div>
+  </footer>
+</div>
+
+<nav class="tabs" id="tabBar" hidden>
+  <div class="inner">
+    <button data-tab="home" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>خانه</button>
+    <button data-tab="roadmap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c6 0 4-6 9-8 3.5-1.4 4-4 4-7"/><circle cx="5" cy="20" r="1.6" fill="currentColor"/><path d="M18 2.5v6M18 3l4 1.6-4 1.6"/></svg>رودمپ</button>
+    <button data-tab="log">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>ثبت تمرین</button>
+    <button data-tab="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>پیشرفت من</button>
+  </div>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* ================= داده‌ی رودمپ ================= */
+const PHASES = [
+ { id:"p1", title:"مرحله‌ی اول — حرکت‌های پایه", kind:"pose",
+   sub:"هر ویدیو یک حرکت رو جدا و آروم باز می‌کنه. روزی یکی دو تا کافیه؛ عجله‌ای نیست.",
+   labels:["شروع نکردم","در حال تمرین","یاد گرفتم"],
+   items:[
+    {id:"zLvJD7iKVhw", fa:"سوکهاسانا (نشستن راحت)", en:"Sukhasana — Easy Pose", dur:"۸:۰۷", tip:"نشستن درست و تنفس آروم؛ نقطه‌ی شروع همه‌ی تمرین‌ها."},
+    {id:"y39PrKY_4JM", fa:"گربه–گاو", en:"Cat-Cow", dur:"۸:۵۰", tip:"ستون فقرات رو نرم و بیدار می‌کنه؛ بهترین گرم‌کردن صبحگاهی."},
+    {id:"NYhH8Gr35cI", fa:"کوه", en:"Mountain Pose (Tadasana)", dur:"۱۲:۳۰", tip:"ایستادن درست و تعادل بدن؛ پایه‌ی همه‌ی حرکت‌های ایستاده."},
+    {id:"yVE4XXFFO70", fa:"درخت", en:"Tree Pose (Vrksasana)", dur:"۱۲:۰۹", tip:"تعادل و تمرکز؛ پا رو هیچ‌وقت روی زانو نذار."},
+    {id:"g7Uhp5tphAs", fa:"خم به جلو ایستاده", en:"Forward Fold (Uttanasana)", dur:"۷:۵۹", tip:"کشش پشت پا و کمر؛ زانوها رو کمی خم نگه دار."},
+    {id:"OfJl_jhJcWw", fa:"لانج دونده", en:"Runner's Lunge", dur:"۶:۰۴", tip:"باز کردن لگن و کشش ران؛ پل بین حرکت‌های ایستاده و زمینی."},
+    {id:"eqVMAPM00DM", fa:"کودک کشیده", en:"Extended Child's Pose", dur:"۶:۱۴", tip:"استراحت و کشش ملایم کمر؛ هر وقت خسته شدی برگرد اینجا."},
+    {id:"j97SSGsnCAQ", fa:"سگ رو به پایین", en:"Downward Dog", dur:"۷:۵۸", tip:"مهم‌ترین حرکت یوگا؛ کل بدن رو کش می‌ده و قوی می‌کنه."},
+    {id:"5rT--p_cLOc", fa:"جنگجو ۱", en:"Warrior One", dur:"۶:۵۷", tip:"قدرت پا و باز شدن سینه؛ حس ایستادن محکم و بااعتمادبه‌نفس."},
+    {id:"n6jrC6WeF84", fa:"کبرا", en:"Cobra Pose", dur:"۴:۵۲", tip:"تقویت کمر و باز کردن جلوی بدن؛ آروم و بدون فشار اضافه."},
+    {id:"4Ejz7IgODlU", fa:"جنگجو ۲", en:"Warrior 2", dur:"۵:۱۶", tip:"قدرت و استقامت پا؛ نگاهت رو روی دست جلویی نگه دار."},
+    {id:"NnbvPeAIhmA", fa:"پل", en:"Bridge Pose", dur:"۹:۴۵", tip:"تقویت باسن و کمر، باز شدن سینه و شانه‌ها."},
+    {id:"upFYlxZHif0", fa:"مثلث", en:"Triangle Pose (Trikonasana)", dur:"۸:۲۵", tip:"کشش پهلو و پا با هم؛ بدن رو توی یک صفحه نگه دار."},
+    {id:"eSeRjoolN2A", fa:"جسد (شاواسانا)", en:"Corpse Pose (Savasana)", dur:"۹:۲۷", tip:"پایان هر تمرین؛ رها کردن کامل بدن و ذهن."}
+   ]},
+ { id:"p2", title:"مرحله‌ی دوم — کلاس‌های مبتدی", kind:"class",
+   sub:"حالا حرکت‌ها رو کنار هم توی کلاس کامل تمرین کن. از کوتاه‌ترها شروع کن و کم‌کم برو سراغ بلندترها.",
+   labels:["انجام ندادم","انجام دادم","چند بار انجام دادم"],
+   items:[
+    {id:"v7AYKMP6rOE", fa:"شروع از صفر", en:"Yoga For Complete Beginners — 20 Minute", dur:"۲۳:۴۵", tip:"اولین کلاس کاملت؛ همه‌چیز از پایه و با حوصله."},
+    {id:"vNyJuQuuMC8", fa:"کلاس ۲۰ دقیقه‌ای مبتدی", en:"20-Minute Yoga For Beginners", dur:"۲۱:۴۱", tip:"تمرین کوتاه روزانه برای جا افتادن حرکت‌ها."},
+    {id:"4TLHLNX65-4", fa:"آشنایی با فلو", en:"Yoga Flow For Beginners — Intro To Flow", dur:"۲۴:۵۳", tip:"یاد می‌گیری حرکت‌ها چطور با نفس به هم وصل می‌شن."},
+    {id:"M7JfqOfqSmI", fa:"کم‌کم، پیوسته", en:"A Little Goes a Long Way", dur:"۱۹:۲۹", tip:"تمرین ملایم؛ ثابت می‌کنه کمِ هر روز از زیادِ گاهی بهتره."},
+    {id:"1p-ayBIRRHs", fa:"پایه‌های فلو", en:"Foundations of Flow", dur:"۱۹:۴۹", tip:"اتصال‌های اصلی فلو رو تمیز و درست یاد بگیر."},
+    {id:"GnHTeHAZQhM", fa:"یوگای صبحگاهی ملایم", en:"Morning Yoga for Beginners", dur:"۲۱:۵۰", tip:"شروع آروم روز؛ بدن رو از خواب بیدار می‌کنه."},
+    {id:"jsLAc-2y0bE", fa:"سکانس صبحگاهی ۲۵ دقیقه‌ای", en:"Gentle Morning Yoga Sequence", dur:"۲۵:۵۴", tip:"صبحگاهی کامل‌تر، وقتی بدن آماده‌تر شد."},
+    {id:"AB3Y-4a3ZrU", fa:"کلاس ۳۰ دقیقه‌ای مبتدی", en:"30-Minute Yoga For Beginners", dur:"۳۶:۲۵", tip:"کلاس بلندتر برای روزهای تعطیل و حوصله‌دار."},
+    {id:"hoGJXCg5yb0", fa:"بنیادهای آرامش", en:"Fundamentals of Ease — 35-Minute", dur:"۳۴:۰۳", tip:"تمرین عمیق‌تر با ریتم آروم و تمرکز روی نفس."},
+    {id:"pWobp3phsEU", fa:"اصول پایه", en:"The Basics", dur:"۴۱:۵۴", tip:"مرور کامل پایه‌ها توی یک کلاس بلند."},
+    {id:"OQ6NfFIr2jw", fa:"تمرین ۴۰ دقیقه‌ای در خانه", en:"40 Minute Home Yoga Workout", dur:"۴۳:۰۵", tip:"قوی‌تر و پرانرژی‌تر؛ وقتی آماده‌ی چالش شدی."},
+    {id:"GAnKh5kKpgA", fa:"کلاس کامل خوددوستی", en:"Self Love Yoga — Full Class", dur:"۵۰:۱۴", tip:"کلاس کامل و لذت‌بخش؛ جشن پایان مرحله‌ی دوم."}
+   ]},
+ { id:"bonus", title:"تمرین‌های کوتاه (جایزه)", kind:"class",
+   sub:"برای روزهایی که وقت کمه یا یه جای خاص بدن گرفته.",
+   labels:["انجام ندادم","انجام دادم","چند بار انجام دادم"],
+   items:[
+    {id:"X3-gKPNyrTA", fa:"گردن و شانه‌ها، ۱۰ دقیقه", en:"Yoga For Neck & Shoulders", dur:"۱۰:۳۸", tip:"برای گرفتگی گردن و شانه از گوشی و درس و کار."},
+    {id:"rjVzsLU2TwM", fa:"نکته: گذر از سگ رو به پایین به لانج", en:"Downward Dog to Lunge Transition", dur:"۱۲:۲۰", tip:"این اتصال رو تمیز کنی، فلوت یه سطح می‌ره بالا."},
+    {id:"tAUf7aajBWE", fa:"یوگا پشت میز", en:"Desk Yoga", dur:"۶:۲۴", tip:"وسط درس و کار، بدون مت، روی صندلی."}
+   ]},
+ { id:"p3", title:"مرحله‌ی سوم — عادت روزانه", kind:"habit",
+   sub:"از اینجا به بعد یوگا می‌شه بخشی از روزت: هر صبح ده دقیقه، و هفته‌ای چند بار کلاس‌های محبوب مرحله‌ی دوم رو تکرار کن.",
+   labels:["شروع نکردم","گاهی انجام می‌دم","عادتم شده"],
+   items:[
+    {id:"qnXLKtlGChc", fa:"صبحگاهی ۱۰ دقیقه‌ای با کاساندرا", en:"10 min Morning Yoga — Yoga with Kassandra", dur:"۱۰:۴۶", tip:"برای سلامت ستون فقرات و وضعیت بدن؛ شروع ثابت هر صبح."}
+   ]}
+];
+const ALL_ITEMS = PHASES.flatMap(p=>p.items.map(it=>({...it, phase:p.id, kind:p.kind})));
+const ITEM_BY_ID = Object.fromEntries(ALL_ITEMS.map(it=>[it.id,it]));
+
+/* ================= ابزارها ================= */
+const $ = s=>document.querySelector(s);
+const faNum = n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const todayKey = (d=new Date())=>{ const p=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); };
+const jalali = key=>{ try{ return new Intl.DateTimeFormat("fa-IR",{day:"numeric",month:"long"}).format(new Date(key+"T12:00:00")); }
+  catch(e){ return key; } };
+const jalaliFull = key=>{ try{ return new Intl.DateTimeFormat("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(key+"T12:00:00")); }
+  catch(e){ return key; } };
+const yt = id=>"https://www.youtube.com/watch?v="+id;
+const thumb = id=>"https://img.youtube.com/vi/"+id+"/hqdefault.jpg";
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ================= وضعیت و ذخیره‌سازی ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCifrqGYgTC0Mp5M2tjRlxHDAlRHyhRLJ4",
+  authDomain: "espanol-juntos.firebaseapp.com",
+  projectId: "espanol-juntos",
+  storageBucket: "espanol-juntos.firebasestorage.app",
+  messagingSenderId: "38448275619",
+  appId: "1:38448275619:web:65a895e0dba81f57cb1f16"
+};
+let db=null, user=null, saveTimer=null;
+let state = { name:"", pin:"", items:{}, days:{}, updatedAt:0 };
+
+function slugify(name){ return name.trim().replace(/\s+/g,"-").replace(/\//g,"-").toLowerCase(); }
+function localKey(slug){ return "soga:"+slug; }
+function saveLocal(){ try{ localStorage.setItem(localKey(slugify(state.name)), JSON.stringify(state)); }catch(e){} }
+function loadLocal(slug){ try{ const r=localStorage.getItem(localKey(slug)); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function setSync(mode,text){ const el=$("#syncLine"); el.className="sync "+mode; $("#syncText").textContent=text; }
+function initFirebase(){ try{ if(!window.firebase) return false;
+  firebase.initializeApp(firebaseConfig); db=firebase.firestore(); return true; }catch(e){ return false; } }
+
+function mergeStates(a,b){ /* a محلی، b ابری — ترکیب بدون از دست رفتن پیشرفت */
+  const out={ name:a.name||b.name, pin:a.pin||b.pin, items:{}, days:{},
+              updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0) };
+  const ids=new Set([...Object.keys(a.items||{}),...Object.keys(b.items||{})]);
+  ids.forEach(id=>{ const x=(a.items||{})[id]||{}, y=(b.items||{})[id]||{};
+    out.items[id]={ status:Math.max(x.status||0,y.status||0),
+                    count:Math.max(x.count||0,y.count||0),
+                    last:[x.last,y.last].filter(Boolean).sort().pop()||null }; });
+  const dates=new Set([...Object.keys(a.days||{}),...Object.keys(b.days||{})]);
+  dates.forEach(d=>{ const x=(a.days||{})[d], y=(b.days||{})[d];
+    out.days[d]= !x?y : !y?x : ((a.updatedAt||0)>=(b.updatedAt||0)?x:y); });
+  return out;
+}
+function persist(){
+  state.updatedAt=Date.now(); saveLocal();
+  if(!db){ setSync("off","آفلاین — پیشرفت روی همین گوشی ذخیره می‌شه"); return; }
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    db.collection("soga_users").doc(slugify(state.name))
+      .set({name:state.name,pin:state.pin,items:state.items,days:state.days,updatedAt:state.updatedAt})
+      .then(()=>setSync("on","همگام با ابر — پیشرفتت همه‌جا همینه"))
+      .catch(()=>setSync("off","اتصال ابر برقرار نشد — فعلاً روی همین گوشی ذخیره می‌شه"));
+  },600);
+}
+function itemState(id){ return state.items[id]||{status:0,count:0,last:null}; }
+function setItem(id,patch){ state.items[id]={...itemState(id),...patch}; persist(); renderAll(); }
+
+/* ================= ورود ================= */
+async function doLogin(){
+  const name=$("#loginName").value.trim(), pin=$("#loginPin").value.trim(), err=$("#loginErr");
+  if(name.length<2){ err.textContent="اسمت رو بنویس."; return; }
+  if(!/^\d{4}$/.test(pin)){ err.textContent="رمز باید چهار رقم باشه."; return; }
+  err.textContent="یه لحظه صبر کن…"; $("#loginBtn").disabled=true;
+  const slug=slugify(name);
+  let remote=null, cloudOk=false;
+  if(db){ try{ const snap=await db.collection("soga_users").doc(slug).get();
+    cloudOk=true; if(snap.exists) remote=snap.data(); }catch(e){} }
+  const local=loadLocal(slug);
+  const existing=remote||local;
+  if(existing && existing.pin && existing.pin!==pin){
+    err.textContent="این اسم قبلاً با رمز دیگه‌ای ثبت شده. رمز درست رو بزن.";
+    $("#loginBtn").disabled=false; return;
+  }
+  state={ name, pin, items:{}, days:{}, updatedAt:0 };
+  if(local) state=mergeStates(state,local);
+  if(remote) state=mergeStates(state,remote);
+  state.name=name; state.pin=pin;
+  user=slug;
+  try{ localStorage.setItem("soga:lastUser", JSON.stringify({name})); }catch(e){}
+  persist();
+  setSync(cloudOk?"on":"off", cloudOk
+    ? (remote?"خوش برگشتی — پیشرفتت از ابر اومد":"حسابت ساخته شد و به ابر وصل شد")
+    : "آفلاین — پیشرفت روی همین گوشی ذخیره می‌شه");
+  $("#login").hidden=true; $("#app").hidden=false; $("#tabBar").hidden=false;
+  buildLogOptions(); renderAll();
+  $("#loginBtn").disabled=false; err.textContent="";
+}
+$("#loginBtn").addEventListener("click",doLogin);
+$("#loginPin").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
+$("#logoutBtn").addEventListener("click",()=>{
+  try{ localStorage.removeItem("soga:lastUser"); }catch(e){}
+  location.reload();
+});
+(function prefill(){ try{ const r=JSON.parse(localStorage.getItem("soga:lastUser")||"null");
+  if(r&&r.name) $("#loginName").value=r.name; }catch(e){} })();
+
+/* ================= تب‌ها ================= */
+function goTab(tab){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id==="page-"+tab));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.go)));
+
+/* ================= آمار ================= */
+function stats(){
+  const days=Object.keys(state.days).sort();
+  const minutes=days.reduce((s,d)=>s+(+state.days[d].minutes||0),0);
+  let streak=0; const cur=new Date(); cur.setHours(12,0,0,0);
+  if(!state.days[todayKey(cur)]) cur.setDate(cur.getDate()-1);
+  while(state.days[todayKey(cur)]){ streak++; cur.setDate(cur.getDate()-1); }
+  const poses=PHASES[0].items.filter(it=>itemState(it.id).status===2).length;
+  const classes=PHASES[1].items.concat(PHASES[2].items)
+    .filter(it=>itemState(it.id).status>=1).length;
+  const core=PHASES[0].items.concat(PHASES[1].items);
+  const score=core.reduce((s,it)=>s+itemState(it.id).status,0);
+  const pct=Math.round(score/(core.length*2)*100);
+  return {days:days.length,minutes,streak,poses,classes,pct};
+}
+function phasePct(phase){
+  const score=phase.items.reduce((s,it)=>s+itemState(it.id).status,0);
+  return Math.round(score/(phase.items.length*2)*100);
+}
+function nextItem(){
+  const order=PHASES[0].items.concat(PHASES[1].items);
+  return order.find(it=>itemState(it.id).status===0)
+      || order.find(it=>itemState(it.id).status===1) || null;
+}
+
+/* ================= خانه ================= */
+function renderHome(){
+  const st=stats();
+  $("#helloName").textContent="سلام "+state.name;
+  $("#helloDate").textContent=jalaliFull(todayKey());
+  $("#stStreak").textContent=faNum(st.streak);
+  $("#stMinutes").textContent=faNum(st.minutes);
+  $("#stPct").textContent=faNum(st.pct)+"٪";
+  $("#homeBar").style.width=st.pct+"%";
+  const today=state.days[todayKey()];
+  $("#homeSummary").innerHTML=
+    "تا امروز <b>"+faNum(st.poses)+"</b> حرکت از "+faNum(PHASES[0].items.length)+
+    " حرکت پایه رو یاد گرفتی و <b>"+faNum(st.classes)+"</b> کلاس انجام دادی، توی <b>"+
+    faNum(st.days)+"</b> روز تمرین."+
+    (today? "<br>تمرین امروزت ثبت شده: "+faNum(today.minutes)+" دقیقه. آفرین، زنجیره‌ت ادامه داره."
+          : "<br>امروز هنوز تمرینی ثبت نکردی؛ حتی ده دقیقه هم زنجیره رو نگه می‌داره.");
+  const nx=nextItem(), box=$("#nextBox");
+  if(!nx){
+    box.innerHTML='<div class="card" style="text-align:center;padding:28px 20px">'+
+      '<div style="font-size:20px;font-weight:800;color:var(--sage-deep)">رودمپ رو کامل کردی</div>'+
+      '<p style="color:var(--muted);margin:6px 0 0">حالا مرحله‌ی سومه: عادت روزانه. هر صبح ده دقیقه با کاساندرا و تکرار کلاس‌های محبوبت.</p></div>';
+    return;
+  }
+  const ph=PHASES.find(p=>p.items.some(i=>i.id===nx.id));
+  box.innerHTML=
+   '<div class="card next-card"><a class="thumb" href="'+yt(nx.id)+'" target="_blank" rel="noopener">'+
+     '<img src="'+thumb(nx.id)+'" alt="'+esc(nx.fa)+'">'+
+     '<span class="play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#4A6741"><path d="M7 4.5v15l13-7.5Z"/></svg></span></span></a>'+
+   '<div class="next-body"><div class="kicker">امروز چی کار کنم؟ — قدم بعدی تو</div>'+
+     '<h3>'+esc(nx.fa)+'</h3><div class="en">'+esc(nx.en)+' · '+nx.dur+'</div>'+
+     '<p>'+esc(nx.tip)+'</p>'+
+     '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+       '<a class="btn terra" style="width:auto;padding:11px 22px" href="'+yt(nx.id)+'" target="_blank" rel="noopener">دیدن ویدیو</a>'+
+       '<button class="btn ghost" id="nextDone">انجامش دادم</button>'+
+     '</div><div style="margin-top:10px"><span class="chip sage">'+esc(ph.title)+'</span></div>'+
+   '</div></div>';
+  $("#nextDone").addEventListener("click",()=>{
+    const cur=itemState(nx.id);
+    setItem(nx.id,{status:Math.min(2,cur.status+1),count:cur.count+1,last:todayKey()});
+    goTab("log");
+    $("#logWhat").value=nx.id; onWhatChange();
+  });
+}
+
+/* ================= رودمپ ================= */
+function itemCard(phase,it){
+  const s=itemState(it.id);
+  const seg=phase.labels.map((lb,i)=>
+    '<button data-id="'+it.id+'" data-st="'+i+'" class="'+(s.status===i?"on s"+i:"")+'">'+lb+'</button>').join("");
+  const meta=[];
+  if(s.count>0) meta.push("<span>"+faNum(s.count)+" بار تمرین</span>");
+  if(s.last) meta.push("<span>آخرین بار: "+jalali(s.last)+"</span>");
+  return '<div class="item'+(s.status===2?" done":"")+'">'+
+    '<div class="thumb"><a href="'+yt(it.id)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+thumb(it.id)+'" alt="'+esc(it.fa)+'"></a>'+
+    '<div class="dur">'+it.dur+' دقیقه</div></div>'+
+    '<div class="body"><h3>'+esc(it.fa)+'</h3><div class="en">'+esc(it.en)+'</div>'+
+    '<p class="tip">'+esc(it.tip)+'</p>'+
+    '<div class="seg">'+seg+'</div>'+
+    '<div class="meta">'+meta.join("")+
+      '<span class="count-ctl"><button data-dec="'+it.id+'" aria-label="کم کردن">−</button>'+
+      '<span>تعداد تمرین</span><button data-inc="'+it.id+'" aria-label="اضافه کردن">+</button></span>'+
+      '<a class="watch" href="'+yt(it.id)+'" target="_blank" rel="noopener">'+
+      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg>دیدن ویدیو</a>'+
+    '</div></div></div>';
+}
+function renderRoadmap(){
+  const nums=["۱","۲","۳","۴"];
+  $("#roadmapBox").innerHTML=PHASES.map((p,i)=>{
+    const pct=phasePct(p);
+    let extra="";
+    if(p.id==="p3") extra='<div class="card" style="margin-top:12px"><b style="color:var(--sage-deep)">چطور عادت بسازم؟</b>'+
+      '<p style="margin:6px 0 0;font-size:14.5px;color:#5C574C">هر صبح قبل از گوشی، ده دقیقه‌ی کاساندرا. هفته‌ای سه چهار بار یکی از کلاس‌های مرحله‌ی دوم که دوست داشتی رو تکرار کن و هر بار توی «ثبت تمرین» بنویسش. هدف این مرحله سرعت نیست؛ اینه که یوگا بشه مثل مسواک زدن، بخشی از روزت.</p></div>';
+    return '<h2 class="sec"><span class="n">'+nums[i]+'</span>'+esc(p.title)+'</h2>'+
+      '<p class="sec-sub">'+esc(p.sub)+'</p>'+
+      '<div class="phase-head"><span class="chip sage">'+faNum(p.items.filter(it=>itemState(it.id).status===2).length)+
+        ' از '+faNum(p.items.length)+' کامل</span><span class="pct">'+faNum(pct)+'٪</span></div>'+
+      '<div class="bar phase-bar"><i style="width:'+pct+'%"></i></div>'+
+      p.items.map(it=>itemCard(p,it)).join("")+extra;
+  }).join("");
+  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.id, st=+b.dataset.st, cur=itemState(id);
+    setItem(id,{status:st,last:st>0?todayKey():cur.last,
+                count:st>0&&cur.count===0?1:cur.count});
+  }));
+  document.querySelectorAll("[data-inc]").forEach(b=>b.addEventListener("click",()=>{
+    const cur=itemState(b.dataset.inc);
+    setItem(b.dataset.inc,{count:cur.count+1,last:todayKey(),
+      status:cur.status===0?1:cur.status});
+  }));
+  document.querySelectorAll("[data-dec]").forEach(b=>b.addEventListener("click",()=>{
+    const cur=itemState(b.dataset.dec);
+    setItem(b.dataset.dec,{count:Math.max(0,cur.count-1)});
+  }));
+}
+
+/* ================= ثبت تمرین ================= */
+const MOODS=["خسته","معمولی","خوب","پرانرژی","عالی"];
+let moodSel=3;
+function buildLogOptions(){
+  const sel=$("#logWhat");
+  sel.innerHTML=PHASES.map(p=>'<optgroup label="'+esc(p.title)+'">'+
+    p.items.map(it=>'<option value="'+it.id+'">'+esc(it.fa)+'</option>').join("")+"</optgroup>").join("")+
+    '<option value="free">تمرین آزاد / چیز دیگه</option>';
+  $("#moodRow").innerHTML=MOODS.map((m,i)=>{
+    const smile=["M8 16c1.5-1.6 6.5-1.6 8 0","M8.5 15.5h7","M8 14.5c1.5 1.8 6.5 1.8 8 0",
+                 "M7.5 14c1.8 2.6 7.2 2.6 9 0","M7.5 13.5c1.8 3.2 7.2 3.2 9 0"][i];
+    return '<button type="button" data-mood="'+(i+1)+'" class="'+(moodSel===i+1?"on":"")+'">'+
+      '<svg class="face" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+
+      '<circle cx="12" cy="12" r="9"/><circle cx="8.6" cy="10" r=".6" fill="currentColor"/><circle cx="15.4" cy="10" r=".6" fill="currentColor"/>'+
+      '<path d="'+smile+'"/></svg>'+m+'</button>';
+  }).join("");
+  document.querySelectorAll("#moodRow button").forEach(b=>b.addEventListener("click",()=>{
+    moodSel=+b.dataset.mood;
+    document.querySelectorAll("#moodRow button").forEach(x=>x.classList.toggle("on",+x.dataset.mood===moodSel));
+  }));
+  const d=$("#logDate"); d.value=todayKey(); d.max=todayKey(); fillLogForm();
+}
+function onWhatChange(){ $("#logWhatFreeWrap").hidden=$("#logWhat").value!=="free"; }
+$("#logWhat").addEventListener("change",onWhatChange);
+function fillLogForm(){
+  const e=state.days[$("#logDate").value];
+  if(e){ $("#logMinutes").value=e.minutes||"";
+    $("#logWhat").value=ITEM_BY_ID[e.whatId]?e.whatId:"free";
+    $("#logWhatFree").value=ITEM_BY_ID[e.whatId]?"":(e.what||"");
+    moodSel=e.mood||3; $("#logNote").value=e.note||"";
+    document.querySelectorAll("#moodRow button").forEach(x=>x.classList.toggle("on",+x.dataset.mood===moodSel));
+  } else { $("#logMinutes").value=""; $("#logNote").value=""; $("#logWhatFree").value=""; }
+  onWhatChange();
+}
+$("#logDate").addEventListener("change",fillLogForm);
+$("#logSave").addEventListener("click",()=>{
+  const date=$("#logDate").value||todayKey();
+  const minutes=parseInt($("#logMinutes").value,10);
+  const msg=$("#logMsg");
+  if(!minutes||minutes<1){ msg.style.color="#B5502F"; msg.textContent="چند دقیقه تمرین کردی؟ اونو بنویس."; return; }
+  const whatId=$("#logWhat").value;
+  const what=whatId==="free"?($("#logWhatFree").value.trim()||"تمرین آزاد"):ITEM_BY_ID[whatId].fa;
+  state.days[date]={minutes,what,whatId:whatId==="free"?null:whatId,mood:moodSel,
+                    note:$("#logNote").value.trim()};
+  if(whatId!=="free"){ const cur=itemState(whatId);
+    state.items[whatId]={status:Math.max(1,cur.status),count:cur.count+1,last:date}; }
+  persist(); renderAll();
+  msg.style.color="var(--sage-deep)";
+  msg.textContent="ثبت شد. "+faNum(minutes)+" دقیقه به مسیرت اضافه شد.";
+});
+function renderHistory(){
+  const dates=Object.keys(state.days).sort().reverse();
+  const box=$("#historyBox");
+  if(!dates.length){ box.innerHTML='<div class="empty">هنوز تمرینی ثبت نشده. اولینش رو امروز بنویس.</div>'; return; }
+  box.innerHTML=dates.slice(0,60).map(d=>{ const e=state.days[d];
+    const parts=jalali(d).split(" ");
+    return '<div class="hist-item"><div class="d"><b>'+esc(parts[0]||"")+'</b><span>'+esc(parts.slice(1).join(" "))+'</span></div>'+
+      '<div><div class="what">'+esc(e.what||"تمرین")+'</div>'+
+      '<div class="sub">'+faNum(e.minutes)+" دقیقه · حال: "+(MOODS[(e.mood||3)-1]||"")+
+      (e.note?" · "+esc(e.note):"")+'</div></div></div>';
+  }).join("");
+}
+
+/* ================= پیشرفت ================= */
+const BADGES=[
+ {t:"اولین قدم",d:"اولین تمرین ثبت شد",ok:s=>s.days>=1},
+ {t:"سه روز پیاپی",d:"زنجیره‌ی ۳ روزه",ok:s=>s.streak>=3||s.days>=3&&maxStreak()>=3},
+ {t:"یک هفته‌ی کامل",d:"زنجیره‌ی ۷ روزه",ok:()=>maxStreak()>=7},
+ {t:"اولین حرکت",d:"یک حرکت رو یاد گرفتی",ok:s=>s.poses>=1},
+ {t:"پنج حرکت",d:"۵ حرکت پایه کامل شد",ok:s=>s.poses>=5},
+ {t:"پایه‌ها کامل",d:"مرحله‌ی اول تموم شد",ok:s=>s.poses>=PHASES[0].items.length},
+ {t:"ده کلاس",d:"۱۰ کلاس انجام دادی",ok:s=>s.classes>=10},
+ {t:"۵۰۰ دقیقه",d:"مجموع تمرین به ۵۰۰ دقیقه رسید",ok:s=>s.minutes>=500},
+ {t:"نیمه‌ی راه",d:"پیشرفت رودمپ از ۵۰٪ گذشت",ok:s=>s.pct>=50},
+ {t:"رودمپ کامل",d:"هر دو مرحله‌ی اصلی تموم شد",ok:s=>s.pct>=100}
+];
+function maxStreak(){
+  const set=new Set(Object.keys(state.days)); let best=0;
+  set.forEach(d=>{ const prev=new Date(d+"T12:00:00"); prev.setDate(prev.getDate()-1);
+    if(set.has(todayKey(prev))) return;
+    let len=0; const cur=new Date(d+"T12:00:00");
+    while(set.has(todayKey(cur))){ len++; cur.setDate(cur.getDate()+1); }
+    best=Math.max(best,len); });
+  return best;
+}
+const badgeSvg='<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="16" fill="#F3D98B" stroke="#D9A441" stroke-width="2.5"/>'+
+ '<path d="M32 14c2.6 3.8 2.6 7.6 0 11.4-2.6-3.8-2.6-7.6 0-11.4Z" fill="#7A9B76"/>'+
+ '<path d="M21 20c4.4 1 7 4 7.9 8.5C24.5 27.9 21.7 25 21 20Z" fill="#A8C4A2"/>'+
+ '<path d="M43 20c-4.4 1-7 4-7.9 8.5C39.5 27.9 42.3 25 43 20Z" fill="#A8C4A2"/>'+
+ '<path d="M24 40l-4 14 12-6 12 6-4-14" fill="#C97B5A"/></svg>';
+function renderProgress(){
+  const st=stats();
+  $("#pStreak").textContent=faNum(st.streak);
+  $("#pDays").textContent=faNum(st.days);
+  $("#pMinutes").textContent=faNum(st.minutes);
+  $("#pPoses").textContent=faNum(st.poses)+" از "+faNum(PHASES[0].items.length);
+  $("#pClasses").textContent=faNum(st.classes);
+  $("#pPct").textContent=faNum(st.pct)+"٪";
+  /* نقشه‌ی حرارتی ۱۲ هفته */
+  const today=new Date(); today.setHours(12,0,0,0);
+  const start=new Date(today); start.setDate(start.getDate()-83);
+  start.setDate(start.getDate()-((start.getDay()+1)%7)); /* شروع از شنبه */
+  let cells="";
+  for(let i=0;i<84;i++){ const d=new Date(start); d.setDate(d.getDate()+i);
+    if(d>today){ cells+='<i style="visibility:hidden"></i>'; continue; }
+    const e=state.days[todayKey(d)]; const m=e?+e.minutes||0:0;
+    const lvl=m===0?"":m<10?"l1":m<20?"l2":m<35?"l3":"l4";
+    cells+='<i class="'+lvl+'" title="'+jalali(todayKey(d))+(m?" — "+faNum(m)+" دقیقه":"")+'"></i>';
+  }
+  $("#heatBox").innerHTML=cells;
+  $("#badgeBox").innerHTML=BADGES.map(b=>
+    '<div class="badge'+(b.ok(st)?" got":"")+'">'+badgeSvg+"<b>"+b.t+"</b><span>"+b.d+"</span></div>").join("");
+}
+
+function renderAll(){ renderHome(); renderRoadmap(); renderHistory(); renderProgress(); }
+
+/* ================= شروع ================= */
+initFirebase();
+</script>
+</body>
+</html>
