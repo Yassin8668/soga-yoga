@@ -180,8 +180,14 @@ footer .ghost{margin-top:14px; font-size:12px; letter-spacing:1.5px; color:#B7AE
 /* ---------- splash ---------- */
 #splash{position:fixed; inset:0; z-index:60; background:linear-gradient(180deg,#F3EEE1,var(--cream) 60%);
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
-  opacity:0; transition:opacity .7s ease; cursor:pointer}
-#splash.show{opacity:1}
+  opacity:0; transform:scale(1.04); transition:opacity .8s ease, transform .8s ease; cursor:pointer}
+#splash.show{opacity:1; transform:none}
+body.entered #app>*{animation:rise .8s ease both}
+body.entered #app>*:nth-child(2){animation-delay:.08s}
+body.entered #app>*:nth-child(3){animation-delay:.16s}
+body.entered #app>*:nth-child(4){animation-delay:.24s}
+body.entered #app>*:nth-child(5){animation-delay:.32s}
+body.entered #tabBar{animation:rise .8s .3s ease both}
 #splash .lotus{width:54px; height:54px; color:var(--sage); animation:rise 1s ease both}
 #splash .made{font-family:Georgia,'Times New Roman',serif; font-size:34px; letter-spacing:.5px;
   color:var(--sage-deep); animation:rise 1s .15s ease both}
@@ -478,8 +484,10 @@ async function doLogin(){
   buildLogOptions(); renderAll();
   const splash=$("#splash"); splash.hidden=false;
   requestAnimationFrame(()=>splash.classList.add("show"));
-  const closeSplash=()=>{ splash.classList.remove("show");
-    setTimeout(()=>{ splash.hidden=true; },720); };
+  const closeSplash=()=>{ if(splash.hidden) return;
+    splash.classList.remove("show");
+    document.body.classList.add("entered");
+    setTimeout(()=>{ splash.hidden=true; },820); };
   splash.onclick=closeSplash;
   setTimeout(closeSplash,2400);
   $("#loginBtn").disabled=false; err.textContent="";
