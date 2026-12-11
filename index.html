@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سوگا | Soga — یوگا از صفر</title>
-<meta name="description" content="با سوگا می‌تونی یوگا یاد بگیری؛ رودمپ مرحله‌ای از حرکت‌های پایه تا عادت روزانه، با ثبت پیشرفت هر روز.">
+<meta name="description" content="با سوگا می‌تونی یوگا یاد بگیری؛ رودمپ مرحله‌ای از حرکت‌های پایه تا هدف‌های پیشرفته و قدرت بدن، با ثبت پیشرفت هر روز.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
@@ -177,6 +177,49 @@ footer .ghost{margin-top:14px; font-size:12px; letter-spacing:1.5px; color:#B7AE
   .item .thumb{width:96px}.item .thumb img{width:96px;height:64px}
   .seg button{font-size:11.5px}
 }
+/* ---------- advanced / groups / weekly ---------- */
+.group-head{margin:26px 4px 4px; font-size:18px; color:var(--sage-deep); display:flex; align-items:center; gap:9px}
+.group-head::after{content:""; flex:1; height:1px; background:var(--line)}
+.group-note{color:var(--muted); font-size:13.5px; margin:0 4px 6px}
+.steps{background:var(--sage-mist); border:1px solid var(--sage-soft); border-radius:var(--radius);
+  padding:14px 18px; margin:10px 0 4px; font-size:14px}
+.steps b{color:var(--sage-deep)}
+.steps ol{margin:6px 0 0; padding-inline-start:22px}
+.steps li{margin:2px 0}
+.group-safety{background:var(--terra-soft); border:1px solid #EFD9C9; border-radius:14px;
+  padding:10px 16px; margin:10px 0 4px; font-size:13.5px; color:#7A4A30}
+.group-safety b{color:#9A5636}
+.chip.role{font-size:11px; padding:2px 11px; margin-bottom:6px}
+.chip.role.pre{background:var(--terra-soft); color:#9A5636}
+.chip.role.main{background:var(--sage-deep); color:#fff}
+.quick-mark{margin:2px 4px 0; background:none; border:1.5px dashed var(--sage); color:var(--sage-deep);
+  border-radius:12px; padding:7px 16px; font-size:13px; font-weight:700; transition:background .2s}
+.quick-mark:active{background:var(--sage-soft)}
+.week{margin:6px 0 2px}
+.week .row{display:flex; gap:12px; padding:8px 2px; border-bottom:1px solid var(--line); font-size:14px}
+.week .row:last-child{border-bottom:none}
+.week .day{flex:none; width:74px; font-weight:800; color:var(--sage-deep)}
+.week .rest{color:var(--muted)}
+/* ---------- placement test ---------- */
+#placement{position:fixed; inset:0; z-index:55; background:var(--cream); overflow-y:auto;
+  animation:fade .4s ease both}
+.place-wrap{max-width:560px; margin:0 auto; padding:34px 18px 60px}
+.place-wrap h2{color:var(--sage-deep); font-size:26px; margin:0 0 4px; text-align:center}
+.place-wrap .place-sub{color:var(--muted); text-align:center; margin:0 0 8px; font-size:14.5px}
+.q-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:18px; margin:14px 0}
+.q-card h3{margin:0 0 4px; font-size:16.5px}
+.q-card .hint{color:var(--muted); font-size:12.5px; margin:0 0 10px}
+.opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.opts button{border:1.5px solid var(--line); background:#fff; border-radius:99px;
+  padding:9px 17px; font-size:14px; color:#5C574C; font-weight:500; transition:all .18s}
+.opts button.on{border-color:var(--sage-deep); background:var(--sage-deep); color:#fff; font-weight:800}
+.place-result{text-align:center; padding:10px 4px}
+.place-result .lvl{font-size:30px; font-weight:800; color:var(--sage-deep); margin:8px 0 2px}
+.place-result p{color:#5C574C; font-size:15px}
+.place-actions{display:flex; flex-direction:column; gap:10px; margin-top:20px}
+.place-skip{display:block; margin:16px auto 0; background:none; border:none; color:var(--muted);
+  font-size:14px; text-decoration:underline; padding:8px}
 /* ---------- splash ---------- */
 #splash{position:fixed; inset:0; z-index:60; background:linear-gradient(180deg,#F3EEE1,var(--cream) 60%);
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
@@ -222,6 +265,8 @@ body.entered #tabBar{animation:rise .8s .3s ease both}
   <div class="sub">سوگا — یوگا از صفر</div>
 </div>
 
+<div id="placement" hidden><div class="place-wrap" id="placeWrap"></div></div>
+
 <div class="wrap" id="app" hidden>
   <header>
     <div class="logo">
@@ -248,12 +293,26 @@ body.entered #tabBar{animation:rise .8s .3s ease both}
       <div class="stat"><b id="stPct">۰٪</b><span>پیشرفت رودمپ</span></div>
     </div>
     <div class="card">
+      <b style="color:var(--sage-deep)">برنامه‌ی هفته — انعطاف و قدرت با هم</b>
+      <div class="week">
+        <div class="row"><span class="day">شنبه</span><span>یوگای پیشرفته + هدف وارونه‌ها</span></div>
+        <div class="row"><span class="day">یکشنبه</span><span>قدرت — فشار و مرکز بدن</span></div>
+        <div class="row"><span class="day">دوشنبه</span><span>انعطاف لگن و ۱۸۰</span></div>
+        <div class="row"><span class="day">سه‌شنبه</span><span>قدرت — کشش و پا</span></div>
+        <div class="row"><span class="day">چهارشنبه</span><span>آماده‌سازی وارونه‌ها (پینچا / هداستند)</span></div>
+        <div class="row"><span class="day">پنجشنبه</span><span>فلوی پیشرفته یا آشتانگا</span></div>
+        <div class="row"><span class="day">جمعه</span><span class="rest">استراحت یا یوگای ملایم</span></div>
+      </div>
+      <p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">پیش‌تمرین هر هدف رو قبل از تلاش برای خود حرکت انجام بده؛ بدن گرم و آماده، نصف راهه.</p>
+    </div>
+    <div class="card">
       <b style="color:var(--sage-deep)">مسیرت تا اینجا</b>
       <div class="bar" style="margin:12px 0 8px"><i id="homeBar" style="width:0%"></i></div>
       <div id="homeSummary" style="font-size:14px;color:#5C574C"></div>
       <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
         <button class="btn ghost" data-go="roadmap">دیدن رودمپ</button>
         <button class="btn ghost" data-go="log">ثبت تمرین امروز</button>
+        <button class="btn ghost" id="placeBtnHome">تست تعیین سطح</button>
       </div>
     </div>
     <div class="safety"><b>یه نکته‌ی مهم:</b> یوگا مسابقه نیست. هرجا درد تیز حس کردی وایسا و حرکت رو سبک‌تر کن یا ردش کن.
@@ -311,11 +370,12 @@ body.entered #tabBar{animation:rise .8s .3s ease both}
       <b style="color:var(--sage-deep)">نشان‌ها</b>
       <div class="badges" id="badgeBox"></div>
     </div>
-    <div class="logout"><button class="btn ghost" id="logoutBtn">خروج از حساب</button></div>
+    <div class="logout"><button class="btn ghost" id="placeBtnProgress">تست تعیین سطح</button>
+    <button class="btn ghost" id="logoutBtn">خروج از حساب</button></div>
   </section>
 
   <footer>
-    ویدیوها از کانال‌های Yoga With Adriene و Yoga with Kassandra در یوتیوب‌اند.
+    ویدیوها از کانال‌های Yoga With Adriene، Yoga with Kassandra و مربی‌های کالیستنیکس در یوتیوب‌اند.
     <div class="ghost">made by Ghost</div>
   </footer>
 </div>
@@ -388,6 +448,69 @@ const PHASES = [
    labels:["شروع نکردم","گاهی انجام می‌دم","عادتم شده"],
    items:[
     {id:"qnXLKtlGChc", fa:"صبحگاهی ۱۰ دقیقه‌ای با کاساندرا", en:"10 min Morning Yoga — Yoga with Kassandra", dur:"۱۰:۴۶", tip:"برای سلامت ستون فقرات و وضعیت بدن؛ شروع ثابت هر صبح."}
+   ]},
+ { id:"p4", title:"مرحله‌ی چهارم — هدف‌های پیشرفته", kind:"advanced",
+   sub:"چهار هدف اصلی، هرکدوم با پیش‌تمرین و درل آماده‌سازی. اول پیش‌تمرین، بعد تلاش برای خود حرکت؛ قدم‌به‌قدم و بدون عجله.",
+   labels:["شروع نکردم","در حال تمرین","یاد گرفتم"],
+   groups:[
+    {title:"هدف ۱ — ایستادن روی سر (هداستند)", ids:["5lStKMq5Chc","GFwbhf2haL8","6w4ZoSuBDCg","V1HbXt5ZRlg"],
+     steps:["دلفین و پلانک ساعد، ۶۰ ثانیه نگه دار","سه‌پایه کنار دیوار","پاها تا شده بالا","یک پا صاف بالا","هر دو پا صاف","پاهای باز و تغییر شکل"],
+     safety:"بیشتر وزن روی ساعدها باشه، نه گردن. همیشه کنار دیوار شروع کن و با درد گردن فوراً وایسا."},
+    {title:"هدف ۲ — ایستادن روی ساعد (پینچا)", ids:["pqChOpLBR-U","6XSWhXMzDPU","kShJnmKMaVc","Aw2PqSll6L0","gv0qIE6nbB4"],
+     steps:["دلفین قوی و پایدار","راه رفتن پا روی دیوار","یک پا بالا کنار دیوار","تعادل کوتاه بدون دیوار","پاهای خم (عقرب)"],
+     safety:"قبل از وسط اتاق، سقوط امن (غلتیدن به جلو) رو یاد بگیر. شانه‌ها باید کاملاً گرم باشن."},
+    {title:"هدف ۳ — گاوآهن و ایستادن روی شانه", ids:["AigVwIFvmAQ","lKudYLA1k5k","CEyy148S8_c","SOHsI7XI0mg"],
+     steps:["پل قوی و راحت","ایستادن روی شانه با تکیه‌گاه (پتو زیر شانه‌ها)","پاها بالای سر با زانوهای خم","گاوآهن کامل با پاهای صاف"],
+     safety:"وزن روی شانه‌هاست، نه گردن. چانه رو نچرخون و با مشکل گردن یا تیروئید این حرکت رو انجام نده."},
+    {title:"هدف ۴ — سگ تک‌پا و ۱۸۰", ids:["NgmwNtweWAE","HuETB2HA2FM","EriPRTk1ly0","fnd4rvCASWw","Ue4xAHMFpWA"],
+     steps:["سگ تک‌پا، ۳۰ ثانیه هر طرف با تعادل","لانج عمیق و کبوتر راحت","نیمه‌۱۸۰ با بلوک زیر لگن","۱۸۰ کامل روی زمین"],
+     safety:"قبل از کشش عمیق، بدن رو کامل گرم کن. درد تیز یعنی توقف؛ کشش باید عمیق باشه ولی قابل تحمل."},
+    {title:"حرکت‌های پیشرفته‌ی بیشتر", ids:["DgvjvwPGLPY","A7U_M3JvblM","18dKpr1qznM","Sr34N55Pas4","dSQF5O3dLOk"]},
+    {title:"فلوهای پیشرفته", ids:["_LvGTQ3Aq-g","z8XNsC_Mvks","YtuzNaaWZRQ","WmfV1K8AFJw"],
+     note:"کلاس‌های کامل برای روزهای چالش؛ وقتی حرکت‌ها رو جدا بلد شدی، اینجا کنار هم اجراشون می‌کنی."}
+   ],
+   items:[
+    {id:"5lStKMq5Chc", fa:"گرم‌کردن مچ دست", en:"Wrist Warm-Up Routine — Tom Merrick", dur:"۱۳:۱۹", role:"پیش‌تمرین", roleCls:"pre", tip:"قبل از هر وارونه‌ای مچ‌ها رو آماده کن؛ مفصل سالم یعنی تمرین امن."},
+    {id:"GFwbhf2haL8", fa:"روتین آماده‌سازی هداستند", en:"Headstand Prep Routine — Charlie Follows", dur:"۳۴:۵۲", role:"پیش‌تمرین", roleCls:"pre", tip:"قدرت شانه و مرکز بدن مخصوص هداستند، قدم‌به‌قدم."},
+    {id:"6w4ZoSuBDCg", fa:"دلفین", en:"Dolphin Pose — Yoga With Adriene", dur:"۱۷:۰۵", role:"درل آماده‌سازی", roleCls:"pre", tip:"پل بین سگ رو به پایین و وارونه‌ها؛ شانه‌ها رو قوی می‌کنه."},
+    {id:"V1HbXt5ZRlg", fa:"آموزش هداستند", en:"Head Stand — Yoga With Adriene", dur:"۱۸:۰۰", role:"آموزش اصلی", roleCls:"main", tip:"آموزش کامل ایستادن روی سر با پایه‌ی درست و امن."},
+    {id:"pqChOpLBR-U", fa:"موبیلیتی شانه", en:"Shoulder Mobility Routine — Rehab Science", dur:"۶:۳۲", role:"پیش‌تمرین", roleCls:"pre", tip:"دامنه‌ی حرکت شانه رو باز کن؛ پینچا بدون شانه‌ی باز نمی‌شه."},
+    {id:"6XSWhXMzDPU", fa:"موبیلیتی شانه بالای سر", en:"Overhead Shoulder Mobility — Tom Merrick", dur:"۱۲:۴۴", role:"پیش‌تمرین", roleCls:"pre", tip:"دست‌ها بالای سر صاف و بدون قوس کمر؛ دقیقاً همون چیزی که پینچا می‌خواد."},
+    {id:"kShJnmKMaVc", fa:"قدرت شانه با دیوار (حالت L)", en:"Handstand L-Shape — Yoga with Kassandra", dur:"۵:۲۸", role:"درل آماده‌سازی", roleCls:"pre", tip:"وزن بدن روی دست‌ها با تکیه به دیوار؛ قدرت وارونه‌ها از اینجا ساخته می‌شه."},
+    {id:"Aw2PqSll6L0", fa:"آموزش پینچا", en:"Forearm Stand Tutorial — Yoga with Kassandra", dur:"۸:۰۰", role:"آموزش اصلی", roleCls:"main", tip:"ایستادن روی ساعد قدم‌به‌قدم، از دیوار تا تعادل."},
+    {id:"gv0qIE6nbB4", fa:"پینچا با کینو", en:"Pincha Mayurasana Tutorial — KinoYoga", dur:"۹:۵۶", role:"آموزش اصلی", roleCls:"main", tip:"نکته‌های دقیق تعادل و فرم پینچا از یک مربی آشتانگا."},
+    {id:"AigVwIFvmAQ", fa:"شتر", en:"Camel Pose — Yoga With Adriene", dur:"۱۶:۰۵", role:"آماده‌سازی", roleCls:"pre", tip:"باز کردن سینه و جلوی بدن؛ آماده‌سازی برای خم‌های عمیق به عقب و جلو."},
+    {id:"lKudYLA1k5k", fa:"خرگوش", en:"Rabbit Pose — Yoga With Adriene", dur:"۱۵:۳۲", role:"آماده‌سازی", roleCls:"pre", tip:"کشش ستون فقرات و گردن؛ بدن رو برای گاوآهن آماده می‌کنه."},
+    {id:"CEyy148S8_c", fa:"گاوآهن", en:"Plow Pose (Halasana) — YogaVibes", dur:"۲:۵۱", role:"آموزش اصلی", roleCls:"main", tip:"فرم درست گاوآهن در چند دقیقه؛ پاها بالای سر، وزن روی شانه‌ها."},
+    {id:"SOHsI7XI0mg", fa:"ایستادن روی شانه", en:"Shoulder Stand Foundations — Yoga With Adriene", dur:"۳۱:۵۲", role:"آموزش اصلی", roleCls:"main", tip:"پایه‌های کامل ایستادن روی شانه، امن و با تکیه‌گاه."},
+    {id:"NgmwNtweWAE", fa:"انعطاف لگن و کشش ۱۸۰", en:"Hip Flexibility / Splits Stretch — Anna McNulty", dur:"۱۳:۰۹", role:"پیش‌تمرین", roleCls:"pre", tip:"روتین کشش لگن و همسترینگ مخصوص مسیر ۱۸۰."},
+    {id:"HuETB2HA2FM", fa:"جنگجو ۳", en:"Warrior III — Yoga With Adriene", dur:"۱۳:۵۰", role:"درل آماده‌سازی", roleCls:"pre", tip:"تعادل تک‌پا و قدرت پشت بدن؛ پایه‌ی سگ تک‌پای تمیز."},
+    {id:"EriPRTk1ly0", fa:"ماه نیمه", en:"Half Moon — Yoga With Adriene", dur:"۱۴:۲۸", role:"درل آماده‌سازی", roleCls:"pre", tip:"تعادل، باز شدن لگن و کشش پهلو با هم."},
+    {id:"fnd4rvCASWw", fa:"آموزش ۱۸۰", en:"Splits Tutorial (Hanumanasana) — Yoga&You", dur:"۷:۳۷", role:"آموزش اصلی", roleCls:"main", tip:"تکنیک درست ورود به ۱۸۰، بدون فشار و آسیب."},
+    {id:"Ue4xAHMFpWA", fa:"کلاس کامل ۱۸۰", en:"Learn the Splits — Five Parks Yoga", dur:"۱:۰۲:۱۰", role:"کلاس کامل", roleCls:"main", tip:"یک کلاس کامل یک‌ساعته که قدم‌به‌قدم تا ۱۸۰ می‌بردت."},
+    {id:"DgvjvwPGLPY", fa:"کلاغ", en:"Crow Pose — Yoga With Adriene", dur:"۱۰:۵۲", role:"حرکت پیشرفته", tip:"اولین تعادل روی دست‌ها؛ بالش جلوی صورتت بذار و نترس."},
+    {id:"A7U_M3JvblM", fa:"تمرین کلاغ", en:"Crow Practice — Yoga With Adriene", dur:"۲۴:۲۰", role:"حرکت پیشرفته", tip:"تمرین عمیق‌تر کلاغ و ورود و خروج تمیز از حرکت."},
+    {id:"18dKpr1qznM", fa:"هشت‌زاویه", en:"Eight Angle Pose (Astavakrasana) — Livinleggings", dur:"۷:۵۳", role:"حرکت پیشرفته", tip:"تعادل روی دست با پیچش؛ ادامه‌ی طبیعی بعد از کلاغ."},
+    {id:"Sr34N55Pas4", fa:"کبوتر سلطنتی", en:"King Pigeon — Kira McCarthy", dur:"۱۸:۱۰", role:"حرکت پیشرفته", tip:"ترکیب انعطاف لگن و خم به عقب؛ از زیباترین حرکت‌های پیشرفته."},
+    {id:"dSQF5O3dLOk", fa:"چیز وحشی", en:"Wild Thing — Yoga With Adriene", dur:"۳:۱۸", role:"حرکت پیشرفته", tip:"باز شدن کامل سینه و شانه؛ کوتاه ولی پرحس."},
+    {id:"_LvGTQ3Aq-g", fa:"وینیاسای متوسط ۳۰ دقیقه", en:"30 Min Intermediate Vinyasa — Yoga with Kassandra", dur:"۳۱:۱۰", role:"فلو", tip:"فلوی پیوسته با ریتم متوسط؛ قدرت و انعطاف با هم."},
+    {id:"z8XNsC_Mvks", fa:"وینیاسای متوسط/پیشرفته", en:"Intermediate/Advanced Vinyasa — Yoga with Kassandra", dur:"۳۶:۰۶", role:"فلو", tip:"چالش بیشتر، اتصال‌های سخت‌تر، تمرکز بالاتر."},
+    {id:"YtuzNaaWZRQ", fa:"پاور یوگا ۴۵ دقیقه", en:"45 Min Power Yoga — Five Parks Yoga", dur:"۴۵:۵۴", role:"فلو", tip:"تمرین قدرتی کامل؛ مقاومت بدن رو همین‌جا می‌سازی."},
+    {id:"WmfV1K8AFJw", fa:"سری اولیه آشتانگا", en:"Ashtanga Full Primary Series Guided — David and Jelena", dur:"۱:۱۶:۲۳", role:"فلو", tip:"سری کامل و کلاسیک آشتانگا با راهنمایی؛ قله‌ی تمرین پیشرفته."}
+   ]},
+ { id:"p5", title:"مرحله‌ی پنجم — قدرت بدن", kind:"strength",
+   sub:"یوگا انعطاف می‌ده، قدرت رو با وزن بدن می‌سازیم — مخصوصاً کشش و پا که یوگا نداره. هفته‌ای دو سه جلسه کنار یوگا.",
+   labels:["انجام ندادم","در حال تمرین","مسلط شدم"],
+   items:[
+    {id:"FlwDAZ7SSwY", fa:"نقشه‌ی کلی کالیستنیکس", en:"Full Body Calisthenics Guide", dur:"۱۰:۱۶", role:"نقشه‌ی راه", tip:"تصویر کلی مسیر قدرت با وزن بدن؛ از کجا شروع کنی و به کجا می‌رسی."},
+    {id:"VKpIoRjV8nw", fa:"شنای درست", en:"Push-Ups — THENX", dur:"۱۷:۴۰", role:"قدرت فشار", tip:"فرم درست شنا و پله‌های پیشرفت؛ پایه‌ی قدرت بالاتنه."},
+    {id:"PDKmh0OJ6Ic", fa:"شنای روی دست (آماده‌سازی)", en:"Handstand Push-Up for Beginners — FitnessFAQs", dur:"۵:۳۳", role:"قدرت فشار", tip:"قدرت شانه برای وارونه‌ها؛ مکمل مستقیم پینچا و هداستند."},
+    {id:"CGAqIFxl43Q", fa:"بارفیکس از صفر", en:"Pullups — Hybrid Calisthenics", dur:"۱۲:۳۲", role:"قدرت کشش", tip:"از صفر تا اولین بارفیکس، با پله‌های قابل انجام برای همه."},
+    {id:"wuDgmAr2ez8", fa:"ال‌سیت", en:"L-Sits — Hybrid Calisthenics", dur:"۱۲:۲۰", role:"مرکز بدن", tip:"قدرت مرکز بدن و فلکسور لگن؛ تعادل حرکت‌های پیشرفته از اینجا میاد."},
+    {id:"JX4bA2rT10M", fa:"قدرت پا با وزن بدن", en:"Bodyweight Leg Training — FitnessFAQs", dur:"۶:۵۸", role:"قدرت پا", tip:"اسکوات و لانج اصولی بدون هیچ وسیله‌ای."},
+    {id:"_e9vFU9-tkc", fa:"نوردیک", en:"Nordic Curl Progression — E3 Rehab", dur:"۱۰:۳۰", role:"قدرت پا", tip:"قوی‌ترین تمرین همسترینگ؛ از نسخه‌ی کمک‌دار شروع کن."},
+    {id:"oDyeWtQUhb0", fa:"روتین موبیلیتی", en:"Mobility Routine — FitnessFAQs", dur:"۱۳:۰۵", role:"موبیلیتی", tip:"مفصل‌های سالم و دامنه‌ی حرکت کامل، برای همه‌ی روزها."},
+    {id:"rkTpP4aGIrA", fa:"کشش زیر بار", en:"Loaded Stretching — Unity Gym", dur:"۶:۲۹", role:"موبیلیتی", tip:"انعطاف با قدرت؛ دامنه رو زیاد می‌کنه و مفصل رو امن نگه می‌داره."}
    ]}
 ];
 const ALL_ITEMS = PHASES.flatMap(p=>p.items.map(it=>({...it, phase:p.id, kind:p.kind})));
@@ -429,6 +552,8 @@ const normDigits = s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹"
 
 function mergeStates(a,b){ /* a محلی، b ابری — ترکیب بدون از دست رفتن پیشرفت */
   const out={ name:a.name||b.name, pin:a.pin||b.pin, items:{}, days:{},
+              placement:(!a.placement?b.placement:!b.placement?a.placement:
+                ((a.placement.date||"")>=(b.placement.date||"")?a.placement:b.placement))||null,
               updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0) };
   const ids=new Set([...Object.keys(a.items||{}),...Object.keys(b.items||{})]);
   ids.forEach(id=>{ const x=(a.items||{})[id]||{}, y=(b.items||{})[id]||{};
@@ -446,7 +571,8 @@ function persist(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
     db.collection("soga_users").doc(slugify(state.name))
-      .set({name:state.name,pin:state.pin,items:state.items,days:state.days,updatedAt:state.updatedAt})
+      .set({name:state.name,pin:state.pin,items:state.items,days:state.days,
+            placement:state.placement||null,updatedAt:state.updatedAt})
       .then(()=>setSync("on","همگام با ابر — پیشرفتت همه‌جا همینه"))
       .catch(()=>setSync("off","اتصال ابر برقرار نشد — فعلاً روی همین گوشی ذخیره می‌شه"));
   },600);
@@ -470,7 +596,7 @@ async function doLogin(){
     err.textContent="این اسم قبلاً با رمز دیگه‌ای ثبت شده. رمز درست رو بزن.";
     $("#loginBtn").disabled=false; return;
   }
-  state={ name, pin, items:{}, days:{}, updatedAt:0 };
+  state={ name, pin, items:{}, days:{}, placement:null, updatedAt:0 };
   if(local) state=mergeStates(state,local);
   if(remote) state=mergeStates(state,remote);
   state.name=name; state.pin=pin;
@@ -487,7 +613,8 @@ async function doLogin(){
   const closeSplash=()=>{ if(splash.hidden) return;
     splash.classList.remove("show");
     document.body.classList.add("entered");
-    setTimeout(()=>{ splash.hidden=true; },820); };
+    setTimeout(()=>{ splash.hidden=true;
+      if(!state.placement) openPlacement(); },820); };
   splash.onclick=closeSplash;
   setTimeout(closeSplash,2400);
   $("#loginBtn").disabled=false; err.textContent="";
@@ -520,17 +647,27 @@ function stats(){
   const poses=PHASES[0].items.filter(it=>itemState(it.id).status===2).length;
   const classes=PHASES[1].items.concat(PHASES[2].items)
     .filter(it=>itemState(it.id).status>=1).length;
-  const core=PHASES[0].items.concat(PHASES[1].items);
+  const advanced=phaseById("p4").items.filter(it=>itemState(it.id).status===2).length;
+  const strength=phaseById("p5").items.filter(it=>itemState(it.id).status>=1).length;
+  const core=ALL_ITEMS;
   const score=core.reduce((s,it)=>s+itemState(it.id).status,0);
   const pct=Math.round(score/(core.length*2)*100);
-  return {days:days.length,minutes,streak,poses,classes,pct};
+  return {days:days.length,minutes,streak,poses,classes,advanced,strength,pct};
 }
 function phasePct(phase){
   const score=phase.items.reduce((s,it)=>s+itemState(it.id).status,0);
   return Math.round(score/(phase.items.length*2)*100);
 }
+const PHASE_ORDER=["p1","p2","bonus","p3","p4","p5"];
+function phaseById(id){ return PHASES.find(p=>p.id===id); }
 function nextItem(){
-  const order=PHASES[0].items.concat(PHASES[1].items);
+  let ids=PHASE_ORDER.slice();
+  const start=state.placement&&state.placement.startPhase;
+  if(start&&ids.includes(start)){
+    const i=ids.indexOf(start);
+    ids=ids.slice(i).concat(ids.slice(0,i));
+  }
+  const order=ids.flatMap(id=>phaseById(id).items);
   return order.find(it=>itemState(it.id).status===0)
       || order.find(it=>itemState(it.id).status===1) || null;
 }
@@ -549,13 +686,15 @@ function renderHome(){
     "تا امروز <b>"+faNum(st.poses)+"</b> حرکت از "+faNum(PHASES[0].items.length)+
     " حرکت پایه رو یاد گرفتی و <b>"+faNum(st.classes)+"</b> کلاس انجام دادی، توی <b>"+
     faNum(st.days)+"</b> روز تمرین."+
+    (st.advanced>0?" <b>"+faNum(st.advanced)+"</b> آیتم پیشرفته هم کامل شده.":"")+
+    (st.strength>0?" تمرین قدرت هم در جریانه ("+faNum(st.strength)+" آیتم).":"")
     (today? "<br>تمرین امروزت ثبت شده: "+faNum(today.minutes)+" دقیقه. آفرین، زنجیره‌ت ادامه داره."
           : "<br>امروز هنوز تمرینی ثبت نکردی؛ حتی ده دقیقه هم زنجیره رو نگه می‌داره.");
   const nx=nextItem(), box=$("#nextBox");
   if(!nx){
     box.innerHTML='<div class="card" style="text-align:center;padding:28px 20px">'+
       '<div style="font-size:20px;font-weight:800;color:var(--sage-deep)">رودمپ رو کامل کردی</div>'+
-      '<p style="color:var(--muted);margin:6px 0 0">حالا مرحله‌ی سومه: عادت روزانه. هر صبح ده دقیقه با کاساندرا و تکرار کلاس‌های محبوبت.</p></div>';
+      '<p style="color:var(--muted);margin:6px 0 0">حالا نگهش دار: عادت روزانه، تکرار هدف‌های پیشرفته و قدرت بدن. این مسیر دیگه مال خودته.</p></div>';
     return;
   }
   const ph=PHASES.find(p=>p.items.some(i=>i.id===nx.id));
@@ -590,7 +729,8 @@ function itemCard(phase,it){
   return '<div class="item'+(s.status===2?" done":"")+'">'+
     '<div class="thumb"><a href="'+yt(it.id)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+thumb(it.id)+'" alt="'+esc(it.fa)+'"></a>'+
     '<div class="dur">'+it.dur+' دقیقه</div></div>'+
-    '<div class="body"><h3>'+esc(it.fa)+'</h3><div class="en">'+esc(it.en)+'</div>'+
+    '<div class="body">'+(it.role?'<span class="chip role '+(it.roleCls||"sage")+'">'+esc(it.role)+'</span>':"")+
+    '<h3>'+esc(it.fa)+'</h3><div class="en">'+esc(it.en)+'</div>'+
     '<p class="tip">'+esc(it.tip)+'</p>'+
     '<div class="seg">'+seg+'</div>'+
     '<div class="meta">'+meta.join("")+
@@ -601,19 +741,45 @@ function itemCard(phase,it){
     '</div></div></div>';
 }
 function renderRoadmap(){
-  const nums=["۱","۲","۳","۴"];
-  $("#roadmapBox").innerHTML=PHASES.map((p,i)=>{
+  const nums={p1:"۱",p2:"۲",bonus:"✦",p3:"۳",p4:"۴",p5:"۵"};
+  $("#roadmapBox").innerHTML=PHASES.map(p=>{
     const pct=phasePct(p);
     let extra="";
     if(p.id==="p3") extra='<div class="card" style="margin-top:12px"><b style="color:var(--sage-deep)">چطور عادت بسازم؟</b>'+
       '<p style="margin:6px 0 0;font-size:14.5px;color:#5C574C">هر صبح قبل از گوشی، ده دقیقه‌ی کاساندرا. هفته‌ای سه چهار بار یکی از کلاس‌های مرحله‌ی دوم که دوست داشتی رو تکرار کن و هر بار توی «ثبت تمرین» بنویسش. هدف این مرحله سرعت نیست؛ اینه که یوگا بشه مثل مسواک زدن، بخشی از روزت.</p></div>';
-    return '<h2 class="sec"><span class="n">'+nums[i]+'</span>'+esc(p.title)+'</h2>'+
+    let body;
+    if(p.groups){
+      const byId=Object.fromEntries(p.items.map(it=>[it.id,it]));
+      const grouped=new Set();
+      body=p.groups.map(g=>{
+        g.ids.forEach(id=>grouped.add(id));
+        return '<h3 class="group-head">'+esc(g.title)+'</h3>'+
+          (g.note?'<p class="group-note">'+esc(g.note)+'</p>':"")+
+          (g.steps?'<div class="steps"><b>مسیر پیشرفت:</b><ol>'+
+            g.steps.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ol></div>":"")+
+          (g.safety?'<div class="group-safety"><b>ایمنی:</b> '+esc(g.safety)+"</div>":"")+
+          g.ids.map(id=>itemCard(p,byId[id])).join("");
+      }).join("")+
+      p.items.filter(it=>!grouped.has(it.id)).map(it=>itemCard(p,it)).join("");
+    } else {
+      body=p.items.map(it=>itemCard(p,it)).join("");
+    }
+    const quick=(p.id==="p1"||p.id==="p2")&&pct<100
+      ? '<button class="quick-mark" data-quickmark="'+p.id+'">همه‌ی این مرحله رو بلدم</button>' : "";
+    return '<h2 class="sec"><span class="n">'+nums[p.id]+'</span>'+esc(p.title)+'</h2>'+
       '<p class="sec-sub">'+esc(p.sub)+'</p>'+
       '<div class="phase-head"><span class="chip sage">'+faNum(p.items.filter(it=>itemState(it.id).status===2).length)+
         ' از '+faNum(p.items.length)+' کامل</span><span class="pct">'+faNum(pct)+'٪</span></div>'+
-      '<div class="bar phase-bar"><i style="width:'+pct+'%"></i></div>'+
-      p.items.map(it=>itemCard(p,it)).join("")+extra;
+      '<div class="bar phase-bar"><i style="width:'+pct+'%"></i></div>'+quick+
+      body+extra;
   }).join("");
+  document.querySelectorAll("[data-quickmark]").forEach(b=>b.addEventListener("click",()=>{
+    const p=phaseById(b.dataset.quickmark);
+    if(!confirm("همه‌ی آیتم‌های «"+p.title+"» به‌عنوان کامل علامت بخورن؟")) return;
+    p.items.forEach(it=>{ const cur=itemState(it.id);
+      state.items[it.id]={status:2,count:Math.max(1,cur.count),last:cur.last||todayKey()}; });
+    persist(); renderAll();
+  }));
   document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
     const id=b.dataset.id, st=+b.dataset.st, cur=itemState(id);
     setItem(id,{status:st,last:st>0?todayKey():cur.last,
@@ -704,7 +870,10 @@ const BADGES=[
  {t:"ده کلاس",d:"۱۰ کلاس انجام دادی",ok:s=>s.classes>=10},
  {t:"۵۰۰ دقیقه",d:"مجموع تمرین به ۵۰۰ دقیقه رسید",ok:s=>s.minutes>=500},
  {t:"نیمه‌ی راه",d:"پیشرفت رودمپ از ۵۰٪ گذشت",ok:s=>s.pct>=50},
- {t:"رودمپ کامل",d:"هر دو مرحله‌ی اصلی تموم شد",ok:s=>s.pct>=100}
+ {t:"اولین هدف پیشرفته",d:"یک آیتم از هدف‌های پیشرفته کامل شد",ok:s=>s.advanced>=1},
+ {t:"قدرت بدن",d:"اولین تمرین قدرت رو شروع کردی",ok:s=>s.strength>=1},
+ {t:"هدف‌های پیشرفته کامل",d:"مرحله‌ی چهارم تموم شد",ok:()=>phaseById("p4").items.every(it=>itemState(it.id).status===2)},
+ {t:"رودمپ کامل",d:"همه‌ی مرحله‌ها تموم شد",ok:s=>s.pct>=100}
 ];
 function maxStreak(){
   const set=new Set(Object.keys(state.days)); let best=0;
@@ -745,6 +914,129 @@ function renderProgress(){
 }
 
 function renderAll(){ renderHome(); renderRoadmap(); renderHistory(); renderProgress(); }
+
+/* ================= تست تعیین سطح ================= */
+const PLACE_QS=[
+ {key:"exp", q:"تجربه‌ی یوگات چقدره؟", type:"single", opts:[
+   ["تازه شروع می‌کنم",0],["چند ماهه تمرین می‌کنم",1],
+   ["یک سال یا بیشتر",2],["مربی‌ام یا سطحم پیشرفته‌ست",3]]},
+ {key:"poses", q:"کدوم حرکت‌ها رو راحت انجام می‌دی؟", hint:"هرکدوم رو که بلدی انتخاب کن؛ هیچ‌کدوم هم اشکالی نداره.", type:"multi", opts:[
+   ["سگ رو به پایین",1],["جنگجو ۲",1],["درخت بدون تکیه",1],["کلاغ",3],
+   ["ایستادن روی سر کنار دیوار",3],["ایستادن روی ساعد (پینچا)",4],
+   ["گاوآهن",2],["۱۸۰",3]]},
+ {key:"push", q:"چند تا شنا پشت سر هم می‌زنی؟", type:"single", opts:[
+   ["۰",0],["۱ تا ۵",1],["۶ تا ۱۵",2],["بیشتر از ۱۵",3]]},
+ {key:"plank", q:"پلانک رو چند ثانیه نگه می‌داری؟", type:"single", opts:[
+   ["کمتر از ۲۰ ثانیه",0],["۲۰ تا ۶۰ ثانیه",1],["بیشتر از ۶۰ ثانیه",2]]},
+ {key:"pull", q:"بارفیکس چی؟", type:"single", opts:[
+   ["نه، نمی‌تونم",0],["با کمک می‌تونم",1],["یک یا بیشتر، بدون کمک",2]]},
+ {key:"flex", q:"وقتی ایستاده خم می‌شی، دستت به زمین می‌رسه؟", type:"single", opts:[
+   ["نه",0],["نوک انگشت‌هام می‌رسه",1],["کف دستم صاف روی زمینه",2]]},
+ {key:"goal", q:"هدفت چیه؟", hint:"می‌تونی چند تا رو انتخاب کنی.", type:"multi", opts:[
+   ["یاد گرفتن حرکت‌های پایه",0],["انعطاف بیشتر",0],
+   ["قدرت بدن",0],["حرکت‌های پیشرفته و وارونه‌ها",0]]}
+];
+let placeAns={};
+function openPlacement(){
+  placeAns={};
+  const retake=!!state.placement;
+  $("#placeWrap").innerHTML=
+    "<h2>تست تعیین سطح</h2>"+
+    '<p class="place-sub">چند سؤال کوتاه تا مسیر رو از جای درست شروع کنی. صادقانه جواب بده؛ جواب غلطی وجود نداره.</p>'+
+    PLACE_QS.map((q,qi)=>
+      '<div class="q-card"><h3>'+esc(q.q)+"</h3>"+
+      (q.hint?'<p class="hint">'+esc(q.hint)+"</p>":"")+
+      '<div class="opts">'+q.opts.map((o,oi)=>
+        '<button type="button" data-q="'+qi+'" data-o="'+oi+'">'+esc(o[0])+"</button>").join("")+
+      "</div></div>").join("")+
+    '<button class="btn terra" id="placeSubmit">دیدن نتیجه</button>'+
+    '<div class="login-err" id="placeErr"></div>'+
+    '<button class="place-skip" id="placeSkip">'+(retake?"بستن":"فعلاً ردش کن")+"</button>";
+  $("#placement").hidden=false;
+  $("#placement").scrollTop=0;
+  document.querySelectorAll("#placeWrap .opts button").forEach(b=>b.addEventListener("click",()=>{
+    const q=PLACE_QS[+b.dataset.q], oi=+b.dataset.o;
+    if(q.type==="single"){
+      placeAns[q.key]=[oi];
+      b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    } else {
+      const arr=placeAns[q.key]||(placeAns[q.key]=[]);
+      const i=arr.indexOf(oi);
+      if(i>=0) arr.splice(i,1); else arr.push(oi);
+      b.classList.toggle("on",i<0);
+    }
+  }));
+  $("#placeSkip").addEventListener("click",()=>{
+    if(!state.placement){
+      state.placement={skipped:true,date:todayKey()};
+      persist();
+    }
+    $("#placement").hidden=true;
+  });
+  $("#placeSubmit").addEventListener("click",submitPlacement);
+}
+function submitPlacement(){
+  const missing=PLACE_QS.filter(q=>q.type==="single"&&!(placeAns[q.key]||[]).length);
+  if(missing.length){
+    $("#placeErr").textContent="به همه‌ی سؤال‌ها جواب بده تا نتیجه دقیق بشه.";
+    return;
+  }
+  let score=0, advPoses=0;
+  const answers={};
+  PLACE_QS.forEach(q=>{
+    const sel=placeAns[q.key]||[];
+    answers[q.key]=sel.map(oi=>q.opts[oi][0]);
+    sel.forEach(oi=>{ score+=q.opts[oi][1];
+      if(q.key==="poses"&&q.opts[oi][1]>=3) advPoses++; });
+  });
+  const exp=PLACE_QS[0].opts[placeAns.exp[0]][1];
+  let level,startPhase,explain;
+  if(score>=18||(advPoses>=2&&score>=13)||(exp===3&&score>=11)){
+    level="پیشرفته"; startPhase="p4";
+    explain="پایه‌ها رو بلدی و بدنت آماده‌ی چالشه. از «هدف‌های پیشرفته» شروع کن — هداستند، پینچا، گاوآهن و ۱۸۰ با پیش‌تمرین هرکدوم — و «قدرت بدن» رو موازی باهاش جلو ببر.";
+  } else if(score>=11){
+    level="تمرین‌کننده‌ی منظم"; startPhase="p3";
+    explain="حرکت‌های پایه و کلاس‌ها برات راحته. عادت روزانه رو تثبیت کن و هم‌زمان آماده‌سازی هدف‌های پیشرفته (مرحله‌ی چهارم) رو شروع کن.";
+  } else if(score>=5){
+    level="در مسیر"; startPhase="p2";
+    explain="پایه‌ها رو تا حد خوبی بلدی. از کلاس‌های مبتدی شروع کن تا حرکت‌ها کنار هم جا بیفتن؛ هرجا لازم بود برگرد به حرکت‌های پایه.";
+  } else {
+    level="تازه‌کار"; startPhase="p1";
+    explain="بهترین شروع، شروع از پایه‌ست. حرکت‌های پایه رو یکی‌یکی و آروم یاد بگیر؛ چند هفته‌ی دیگه خودت تعجب می‌کنی چقدر جلو رفتی.";
+  }
+  state.placement={answers,score,level,startPhase,date:todayKey()};
+  persist();
+  const startTitle=phaseById(startPhase).title;
+  const earlier=PHASE_ORDER.slice(0,PHASE_ORDER.indexOf(startPhase));
+  $("#placeWrap").innerHTML=
+    '<div class="place-result">'+
+    '<span class="chip sage">نتیجه‌ی تست تعیین سطح</span>'+
+    '<div class="lvl">سطح تو: '+esc(level)+"</div>"+
+    "<p>"+esc(explain)+"</p>"+
+    '<p>نقطه‌ی شروع پیشنهادی: <b style="color:var(--sage-deep)">'+esc(startTitle)+"</b></p>"+
+    '<div class="place-actions">'+
+      '<button class="btn terra" id="placeStart">از اینجا شروع کن</button>'+
+      (earlier.length
+        ? '<button class="btn ghost" id="placeMark" style="width:100%">مرحله‌های قبلی رو بلدم</button>'+
+          '<button class="place-skip" id="placeKeep">نه، مرحله‌های قبلی باز بمونن</button>'
+        : "")+
+    "</div></div>";
+  $("#placement").scrollTop=0;
+  const close=()=>{ $("#placement").hidden=true; renderAll(); };
+  $("#placeStart").addEventListener("click",()=>{ close(); goTab("roadmap"); });
+  if(earlier.length){
+    $("#placeMark").addEventListener("click",()=>{
+      earlier.forEach(pid=>phaseById(pid).items.forEach(it=>{
+        const cur=itemState(it.id);
+        state.items[it.id]={status:2,count:Math.max(1,cur.count),last:cur.last||todayKey()};
+      }));
+      persist(); close(); goTab("roadmap");
+    });
+    $("#placeKeep").addEventListener("click",close);
+  }
+}
+$("#placeBtnHome").addEventListener("click",openPlacement);
+$("#placeBtnProgress").addEventListener("click",openPlacement);
 
 /* ================= شروع ================= */
 initFirebase();
