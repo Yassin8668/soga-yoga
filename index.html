@@ -304,6 +304,7 @@ body.entered #tabBar{animation:rise .8s .3s ease both}
         <div class="row"><span class="day">جمعه</span><span class="rest">استراحت یا یوگای ملایم</span></div>
       </div>
       <p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">پیش‌تمرین هر هدف رو قبل از تلاش برای خود حرکت انجام بده؛ بدن گرم و آماده، نصف راهه.</p>
+      <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">جلسه‌های «فرم بدن» (مرحله‌ی ششم) رو بذار توی روزهای قدرت — باسن، سینه و پشت — و کاردیوی کم‌فشارش رو توی روزهای انعطاف یا استراحت.</p>
     </div>
     <div class="card">
       <b style="color:var(--sage-deep)">مسیرت تا اینجا</b>
@@ -511,6 +512,35 @@ const PHASES = [
     {id:"_e9vFU9-tkc", fa:"نوردیک", en:"Nordic Curl Progression — E3 Rehab", dur:"۱۰:۳۰", role:"قدرت پا", tip:"قوی‌ترین تمرین همسترینگ؛ از نسخه‌ی کمک‌دار شروع کن."},
     {id:"oDyeWtQUhb0", fa:"روتین موبیلیتی", en:"Mobility Routine — FitnessFAQs", dur:"۱۳:۰۵", role:"موبیلیتی", tip:"مفصل‌های سالم و دامنه‌ی حرکت کامل، برای همه‌ی روزها."},
     {id:"rkTpP4aGIrA", fa:"کشش زیر بار", en:"Loaded Stretching — Unity Gym", dur:"۶:۲۹", role:"موبیلیتی", tip:"انعطاف با قدرت؛ دامنه رو زیاد می‌کنه و مفصل رو امن نگه می‌داره."}
+   ]},
+ { id:"p6", title:"مرحله‌ی ششم — فرم بدن", kind:"recomp",
+   sub:"چربی کم کن، عضله و فرم رو نگه دار. کسری کالری کوچیک، پروتئین بالا و تمرین قدرتی؛ تمرکز روی باسن و لگن، سینه و پشت.",
+   labels:["شروع نکردم","در حال تمرین","عادتم شده"],
+   groups:[
+    {title:"باسن و لگن — حفظ منحنی‌ها", ids:["79z6y5U5w2E","8W7U_XT_Pa0"]},
+    {title:"سینه و پشت — فرم و وضعیت بدن", ids:["tWjBnQX3if0","jBhZWX91bec","jVDtO2R__U8","kO_b0D8P1Jg"]},
+    {title:"کمر و مرکز بدن", ids:["IOCPEIN1HaI","MzaSUAHKbls"]},
+    {title:"چربی‌سوزی کم‌فشار", ids:["PqqJBaE4srs","Spc5yl47h1Y"]},
+    {title:"قدرت کل بدن", ids:["GViX8riaHX4","XnkZkRkRysg"]},
+    {title:"تغذیه و اصول ریکامپ", ids:["JfLMhh-0rQ8","h4nLNNbR9o8","fU3y1NeMyrE","roHQ3F7d9YQ"]}
+   ],
+   items:[
+    {id:"79z6y5U5w2E", fa:"تمرین باسن با دمبل — هیپ تراست", en:"20 Minute Glute Workout — Caroline Girvan", dur:"۲۶:۵۲", role:"آموزش اصلی", roleCls:"main", tip:"هیپ تراست و ددلیفت رومانیایی؛ ستون اصلی حفظ حجم باسن."},
+    {id:"8W7U_XT_Pa0", fa:"تمرین هدفمند باسن", en:"15 Minute Targeted Glute Workout — Caroline Girvan", dur:"۲۰:۴۴", role:"آموزش اصلی", roleCls:"main", tip:"جلسه‌ی کوتاه‌تر برای روزهای شلوغ."},
+    {id:"tWjBnQX3if0", fa:"شنا در خانه", en:"5 Minute Push Ups — Caroline Girvan", dur:"۸:۱۴", role:"درل آماده‌سازی", roleCls:"pre", tip:"عضله‌ی زیر سینه رو قوی می‌کنه و به لیفت فرم کمک می‌کنه."},
+    {id:"jBhZWX91bec", fa:"تمرین سینه با دمبل", en:"10 Minute Dumbbell Chest Workout — Caroline Girvan", dur:"۱۲:۱۶", role:"آموزش اصلی", roleCls:"main", tip:"پرس سینه با دمبل؛ آروم و با کنترل."},
+    {id:"jVDtO2R__U8", fa:"وضعیت بدن و پشت", en:"Dumbbell Posture Workout — Workout With Roxanne", dur:"۱۵:۵۸", role:"آموزش اصلی", roleCls:"main", tip:"پشت قوی یعنی شانه‌ها عقب و سینه بالاتر."},
+    {id:"kO_b0D8P1Jg", fa:"تمرین پشت با دمبل", en:"20 Minute Superset Back Workout — Caroline Girvan", dur:"۲۵:۴۸", role:"آموزش اصلی", roleCls:"main", tip:"روئینگ و کشش؛ مکمل سینه برای تعادل."},
+    {id:"IOCPEIN1HaI", fa:"پیلاتس کمر و باسن", en:"15 Min Pilates Flow — Lilly Sabri", dur:"۱۶:۱۷", role:"فلو", tip:"کنترل مرکز بدن و فرم ساعت‌شنی."},
+    {id:"MzaSUAHKbls", fa:"کمر و شکم", en:"Hourglass Waist & Abs — Lilly Sabri", dur:"۹:۴۴", role:"فلو", tip:"کوتاه و متمرکز؛ چربی موضعی نمی‌سوزونه ولی عضله‌ی کمر رو می‌سازه."},
+    {id:"PqqJBaE4srs", fa:"کاردیوی بدون پرش", en:"10 Min Cardio No Jumping — MadFit", dur:"۱۱:۳۱", role:"فلو", tip:"بدون ضربه به مفصل و بدون سر و صدا؛ هر روز هم می‌شه."},
+    {id:"Spc5yl47h1Y", fa:"کاردیوی چربی‌سوز کم‌فشار", en:"No Jumping Cardio Fat Burn — MadFit", dur:"۱۲:۰۲", role:"فلو", tip:"بعد از تمرین قدرتی یا صبح‌ها."},
+    {id:"GViX8riaHX4", fa:"قدرت کل بدن با دمبل", en:"30 Min Full Body Dumbbell — Caroline Girvan", dur:"۳۶:۲۷", role:"آموزش اصلی", roleCls:"main", tip:"جلسه‌ی کامل عضله‌سازی در خانه."},
+    {id:"XnkZkRkRysg", fa:"کل بدن و موبیلیتی", en:"Full Body Dumbbell and Mobility — Sydney Cummings", dur:"۳۱:۴۵", role:"آموزش اصلی", roleCls:"main", tip:"قدرت و تحرک با هم."},
+    {id:"JfLMhh-0rQ8", fa:"چربی بسوزون و عضله بساز", en:"Body Recomp — GAINSBYBRAINS", dur:"۱۲:۴۵", role:"پیش‌تمرین", roleCls:"pre", tip:"تجربه و اصول ریکامپوزیشن بدن."},
+    {id:"h4nLNNbR9o8", fa:"ریکامپ برای زنان", en:"Body Recomposition for Women — Michelle Roots", dur:"۱۵:۵۱", role:"پیش‌تمرین", roleCls:"pre", tip:"چطور هم‌زمان چربی کم و عضله حفظ می‌شه."},
+    {id:"fU3y1NeMyrE", fa:"پروتئین، کامل و ساده", en:"Protein Explained — Natacha Océane", dur:"۱۹:۵۰", role:"پیش‌تمرین", roleCls:"pre", tip:"چرا پروتئین کلید حفظ عضله‌ست."},
+    {id:"roHQ3F7d9YQ", fa:"لاغر بمون، علمی", en:"How To Get Lean & Stay Lean — Jeff Nippard", dur:"۱۴:۴۱", role:"پیش‌تمرین", roleCls:"pre", tip:"اصول علمی کسری کالری پایدار."}
    ]}
 ];
 const ALL_ITEMS = PHASES.flatMap(p=>p.items.map(it=>({...it, phase:p.id, kind:p.kind})));
@@ -649,16 +679,17 @@ function stats(){
     .filter(it=>itemState(it.id).status>=1).length;
   const advanced=phaseById("p4").items.filter(it=>itemState(it.id).status===2).length;
   const strength=phaseById("p5").items.filter(it=>itemState(it.id).status>=1).length;
+  const recomp=phaseById("p6").items.filter(it=>itemState(it.id).status>=1).length;
   const core=ALL_ITEMS;
   const score=core.reduce((s,it)=>s+itemState(it.id).status,0);
   const pct=Math.round(score/(core.length*2)*100);
-  return {days:days.length,minutes,streak,poses,classes,advanced,strength,pct};
+  return {days:days.length,minutes,streak,poses,classes,advanced,strength,recomp,pct};
 }
 function phasePct(phase){
   const score=phase.items.reduce((s,it)=>s+itemState(it.id).status,0);
   return Math.round(score/(phase.items.length*2)*100);
 }
-const PHASE_ORDER=["p1","p2","bonus","p3","p4","p5"];
+const PHASE_ORDER=["p1","p2","bonus","p3","p4","p5","p6"];
 function phaseById(id){ return PHASES.find(p=>p.id===id); }
 function nextItem(){
   let ids=PHASE_ORDER.slice();
@@ -741,12 +772,21 @@ function itemCard(phase,it){
     '</div></div></div>';
 }
 function renderRoadmap(){
-  const nums={p1:"۱",p2:"۲",bonus:"✦",p3:"۳",p4:"۴",p5:"۵"};
+  const nums={p1:"۱",p2:"۲",bonus:"✦",p3:"۳",p4:"۴",p5:"۵",p6:"۶"};
   $("#roadmapBox").innerHTML=PHASES.map(p=>{
     const pct=phasePct(p);
     let extra="";
     if(p.id==="p3") extra='<div class="card" style="margin-top:12px"><b style="color:var(--sage-deep)">چطور عادت بسازم؟</b>'+
       '<p style="margin:6px 0 0;font-size:14.5px;color:#5C574C">هر صبح قبل از گوشی، ده دقیقه‌ی کاساندرا. هفته‌ای سه چهار بار یکی از کلاس‌های مرحله‌ی دوم که دوست داشتی رو تکرار کن و هر بار توی «ثبت تمرین» بنویسش. هدف این مرحله سرعت نیست؛ اینه که یوگا بشه مثل مسواک زدن، بخشی از روزت.</p></div>';
+    let intro="";
+    if(p.id==="p6") intro='<div class="card" style="margin-top:12px"><b style="color:var(--sage-deep)">اصول فرم بدن — چربی کمتر، عضله و منحنی سر جاش</b>'+
+      '<ul style="margin:8px 0 0;padding-inline-start:20px;font-size:14.5px;color:#5C574C;line-height:1.9">'+
+      '<li><b>لاغری آروم:</b> حدود نیم کیلو در هفته یا کمتر؛ رژیم سخت اول عضله و فرم رو می‌خوره.</li>'+
+      '<li><b>پروتئین:</b> حدود ۱.۶ تا ۲ گرم به ازای هر کیلو وزن بدن در روز.</li>'+
+      '<li><b>منحنی‌ها با عضله حفظ می‌شن:</b> باسن و لگن قوی + شانه و پشت قوی یعنی کمر باریک‌تر دیده می‌شه. چربی‌سوزی موضعی وجود نداره.</li>'+
+      '<li><b>حفظ فرم سینه:</b> بافت سینه بیشتر چربیه و ژنتیکیه و هیچ تمرینی تضمین نمی‌ده؛ ولی لاغری آروم، تقویت عضله‌ی زیر سینه (شنا و پرس) و وضعیت بدن درست، فرم و لیفت رو بهتر نگه می‌داره. موقع تمرین سوتین ورزشی مناسب بپوش.</li>'+
+      '<li><b>خواب و ریکاوری</b> بخشی از برنامه‌ست؛ پیشرفت رو با عکس و اندازه‌ی دور کمر بسنج، نه فقط ترازو.</li>'+
+      '</ul></div>';
     let body;
     if(p.groups){
       const byId=Object.fromEntries(p.items.map(it=>[it.id,it]));
@@ -771,7 +811,7 @@ function renderRoadmap(){
       '<div class="phase-head"><span class="chip sage">'+faNum(p.items.filter(it=>itemState(it.id).status===2).length)+
         ' از '+faNum(p.items.length)+' کامل</span><span class="pct">'+faNum(pct)+'٪</span></div>'+
       '<div class="bar phase-bar"><i style="width:'+pct+'%"></i></div>'+quick+
-      body+extra;
+      intro+body+extra;
   }).join("");
   document.querySelectorAll("[data-quickmark]").forEach(b=>b.addEventListener("click",()=>{
     const p=phaseById(b.dataset.quickmark);
@@ -873,6 +913,7 @@ const BADGES=[
  {t:"اولین هدف پیشرفته",d:"یک آیتم از هدف‌های پیشرفته کامل شد",ok:s=>s.advanced>=1},
  {t:"قدرت بدن",d:"اولین تمرین قدرت رو شروع کردی",ok:s=>s.strength>=1},
  {t:"هدف‌های پیشرفته کامل",d:"مرحله‌ی چهارم تموم شد",ok:()=>phaseById("p4").items.every(it=>itemState(it.id).status===2)},
+ {t:"فرم بدن",d:"اولین تمرین فرم بدن رو شروع کردی",ok:s=>s.recomp>=1},
  {t:"رودمپ کامل",d:"همه‌ی مرحله‌ها تموم شد",ok:s=>s.pct>=100}
 ];
 function maxStreak(){
@@ -993,7 +1034,7 @@ function submitPlacement(){
   let level,startPhase,explain;
   if(score>=18||(advPoses>=2&&score>=13)||(exp===3&&score>=11)){
     level="پیشرفته"; startPhase="p4";
-    explain="پایه‌ها رو بلدی و بدنت آماده‌ی چالشه. از «هدف‌های پیشرفته» شروع کن — هداستند، پینچا، گاوآهن و ۱۸۰ با پیش‌تمرین هرکدوم — و «قدرت بدن» رو موازی باهاش جلو ببر.";
+    explain="پایه‌ها رو بلدی و بدنت آماده‌ی چالشه. از «هدف‌های پیشرفته» شروع کن — هداستند، پینچا، گاوآهن و ۱۸۰ با پیش‌تمرین هرکدوم — و «قدرت بدن» و «فرم بدن» رو موازی باهاش جلو ببر.";
   } else if(score>=11){
     level="تمرین‌کننده‌ی منظم"; startPhase="p3";
     explain="حرکت‌های پایه و کلاس‌ها برات راحته. عادت روزانه رو تثبیت کن و هم‌زمان آماده‌سازی هدف‌های پیشرفته (مرحله‌ی چهارم) رو شروع کن.";
