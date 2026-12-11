@@ -38,6 +38,7 @@ header{padding:26px 0 6px; text-align:center}
 .sync.off .dot{background:var(--gold)}
 
 /* ---------- login ---------- */
+[hidden]{display:none !important}
 #login{position:fixed; inset:0; background:linear-gradient(180deg,#F3EEE1,var(--cream) 55%);
   z-index:50; display:flex; align-items:center; justify-content:center; padding:20px}
 .login-card{background:var(--paper); border:1px solid var(--line); border-radius:28px;
@@ -254,7 +255,7 @@ footer .ghost{margin-top:14px; font-size:12px; letter-spacing:1.5px; color:#B7AE
       <div class="field" id="logWhatFreeWrap" hidden><label for="logWhatFree">توضیح تمرین</label>
         <input id="logWhatFree" type="text" placeholder="مثلاً: کشش صبحگاهی و تنفس"></div>
       <div class="field"><label for="logMinutes">چند دقیقه؟</label>
-        <input id="logMinutes" type="number" min="1" max="600" inputmode="numeric" placeholder="۲۰"></div>
+        <input id="logMinutes" type="text" inputmode="numeric" placeholder="۲۰"></div>
       <div class="field"><label>حال و انرژیت بعد تمرین چطور بود؟</label>
         <div class="mood-row" id="moodRow"></div></div>
       <div class="field"><label for="logNote">یادداشت (اختیاری)</label>
@@ -403,6 +404,7 @@ function loadLocal(slug){ try{ const r=localStorage.getItem(localKey(slug)); ret
 function setSync(mode,text){ const el=$("#syncLine"); el.className="sync "+mode; $("#syncText").textContent=text; }
 function initFirebase(){ try{ if(!window.firebase) return false;
   firebase.initializeApp(firebaseConfig); db=firebase.firestore(); return true; }catch(e){ return false; } }
+const normDigits = s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 
 function mergeStates(a,b){ /* a محلی، b ابری — ترکیب بدون از دست رفتن پیشرفت */
   const out={ name:a.name||b.name, pin:a.pin||b.pin, items:{}, days:{},
@@ -433,7 +435,7 @@ function setItem(id,patch){ state.items[id]={...itemState(id),...patch}; persist
 
 /* ================= ورود ================= */
 async function doLogin(){
-  const name=$("#loginName").value.trim(), pin=$("#loginPin").value.trim(), err=$("#loginErr");
+  const name=$("#loginName").value.trim(), pin=normDigits($("#loginPin").value.trim()), err=$("#loginErr");
   if(name.length<2){ err.textContent="اسمت رو بنویس."; return; }
   if(!/^\d{4}$/.test(pin)){ err.textContent="رمز باید چهار رقم باشه."; return; }
   err.textContent="یه لحظه صبر کن…"; $("#loginBtn").disabled=true;
@@ -636,7 +638,7 @@ function fillLogForm(){
 $("#logDate").addEventListener("change",fillLogForm);
 $("#logSave").addEventListener("click",()=>{
   const date=$("#logDate").value||todayKey();
-  const minutes=parseInt($("#logMinutes").value,10);
+  const minutes=parseInt(normDigits($("#logMinutes").value),10);
   const msg=$("#logMsg");
   if(!minutes||minutes<1){ msg.style.color="#B5502F"; msg.textContent="چند دقیقه تمرین کردی؟ اونو بنویس."; return; }
   const whatId=$("#logWhat").value;
